@@ -1,0 +1,7 @@
+ESPACIO RESERVADO PARA EL EBOOK
+
+1. Copie aquí el libro (PDF o libro interactivo en HTML).
+2. (Si es HTML, copie toda su carpeta.)
+3. Abra assets/js/portafolio.js, busque const EBOOK y escriba la ruta, por ejemplo:
+     const EBOOK = { archivo: "assets/ebook/libro.pdf" };
+4. Guarde y recargue la página.

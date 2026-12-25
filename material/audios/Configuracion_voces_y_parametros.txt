@@ -1,0 +1,43 @@
+PRESENTACIÓN DE PROYECTO - CONFIGURACIÓN DE VOCES Y MEZCLA
+Fecha de producción: 25/12/2026
+
+ELEVENLABS
+  Modelo: eleven_v4 (una sola toma por avatar)
+  Parámetros de voz: los predeterminados del modelo (no se cambiaron estabilidad ni similitud)
+  Proyecto (Flow): Presentacion_Avatares_Proyecto, id z9kCCcl5hsB446E7VDDD
+
+  Avatar 1: "Alejandro - Enérgico, Fresco, Joven" (masculina, colombiana, joven)
+    voice_id: GXPbe9YHkbXZEa0DBAFA
+  Avatar 2: "Julieta - Bright and Catchy" (femenina, colombiana, joven)
+    voice_id: TEevG4Ehpd4VIaH8XaAu
+
+TEXTO ENVIADO, AVATAR 1 (lo que está entre corchetes es indicación técnica, no se pronuncia)
+
+[warmly] [excited] ¡Hola! Les damos la bienvenida. [pause]
+
+[confident] Hoy queremos presentar nuestro proyecto de investigación titulado: [short pause] «Fortalecimiento de la comprensión lectora literal e inferencial a través del aprendizaje basado en secuencias didácticas transmedia y la literatura infantil», [short pause] desarrollado en estudiantes de segundo grado de la Institución Educativa Municipal Guacacallo, de Pitalito, Huila. [pause]
+
+Esta investigación es realizada por Francisco Caro Yépes, Jakeline Medina Polanía, Esneider Zapata Arias y Sandra Socorro Polanía Perlaza, [short pause] bajo la tutoría del docente Esteban Cerquera y la dirección de grado de Milagro de Jesús Pérez Pérez. [pause]
+
+[enthusiastic] Nuestro interés surge de la necesidad de fortalecer los procesos lectores desde los primeros años de escolaridad. [short pause] Para ello, proponemos integrar la literatura infantil con secuencias didácticas transmedia, combinando diferentes medios y recursos para transformar la lectura en una experiencia más significativa, participativa y motivadora.
+
+TEXTO ENVIADO, AVATAR 2
+
+[long pause] [curious] ¿Pero qué situación nos llevó a plantear esta investigación? [pause]
+
+[confident] [warmly] En los estudiantes de segundo grado de la Institución Educativa Guacacallo se han identificado dificultades en la comprensión lectora, [short pause] especialmente al interpretar información que no aparece explícitamente en los textos, relacionar ideas, realizar inferencias y construir conclusiones. [pause]
+
+Aunque algunos estudiantes reconocen información directa de una lectura, presentan mayores dificultades cuando deben interpretar, deducir y construir significados. [pause]
+
+[enthusiastic] Frente a esta realidad, nuestra investigación trabaja con una población de quince estudiantes y plantea una pregunta fundamental: [long pause]
+
+[curious] ¿Cómo fortalecer la comprensión lectora literal e inferencial a través del aprendizaje basado en secuencias didácticas transmedia y la literatura infantil en estudiantes del grado segundo de la Institución Educativa Guacacallo de Pitalito, Huila? [pause]
+
+[warmly] A partir de esta pregunta buscamos desarrollar una propuesta pedagógica que acerque a los niños a la lectura de una manera diferente, favoreciendo la comprensión, la interpretación y la construcción de nuevos significados.
+
+PROCESO LOCAL (ffmpeg de Shutter Encoder, sin créditos)
+  Voz sola: loudnorm, objetivo -18 LUFS, pico -1,5 dBTP, MP3 192 kbps, 44,1 kHz
+  Música: "Música Instrumental Para Videos Música de Fondo.mp3"
+    Entrada 2 s, cierre 3 s con desvanecimiento de 1,8 s
+    Volumen sola: 0,224 (-13 dB). Volumen bajo la voz: 0,071 (-23 dB)
+    Avatar 1 usa la canción desde 0:00; Avatar 2 desde 1:04
