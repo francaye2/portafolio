@@ -1,7 +1,8 @@
-ESPACIO RESERVADO PARA EL EBOOK
+LIBRO DIGITAL DE LA PESTAÑA REFERENCIANDO
 
-1. Copie aquí el libro (PDF o libro interactivo en HTML).
-2. (Si es HTML, copie toda su carpeta.)
-3. Abra assets/js/portafolio.js, busque const EBOOK y escriba la ruta, por ejemplo:
-     const EBOOK = { archivo: "assets/ebook/libro.pdf" };
-4. Guarde y recargue la página.
+marco-de-referencia.pdf   PDF original
+paginas/                  Una imagen por página, para leer en reposo
+paginas-animadas.js       Las páginas 1 a 4 incrustadas, para la hoja en movimiento
+
+Si el PDF cambia hay que volver a generar las imágenes y paginas-animadas.js,
+y ajustar en index.html y assets/js/libro.js el número de páginas.

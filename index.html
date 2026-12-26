@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#000817">
 <title>Portafolio Académico | Maestría en Recursos Digitales Aplicados a la Educación</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23011225'/%3E%3Cpath d='M16 10C13 7 9 7 6 8v15c3-1 7-1 10 2 3-3 7-3 10-2V8c-3-1-7-1-10 2zv15' fill='none' stroke='%23f5c95a' stroke-width='2'/%3E%3C/svg%3E">
+<script>
+  // Prepara las tarjetas y el libro (no se usa si el dispositivo pide menos movimiento)
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("libro-cerrado", "tarjetas-dorso");
+</script>
 <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
@@ -13,11 +17,11 @@
 <!-- ===== Degradados dorados e iconos compartidos ===== -->
 <svg class="recursos" width="0" height="0" aria-hidden="true">
   <defs>
-    <linearGradient id="g-cinta" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1671" y2="0"><stop offset="0" stop-color="#955c00"/><stop offset="0.036" stop-color="#dda427"/><stop offset="0.07" stop-color="#fde177"/><stop offset="0.12" stop-color="#c58821"/><stop offset="0.24" stop-color="#8f5605"/><stop offset="0.34" stop-color="#c98c1c"/><stop offset="0.42" stop-color="#ffef83"/><stop offset="0.48" stop-color="#ac700f"/><stop offset="0.6" stop-color="#f7d160"/><stop offset="0.72" stop-color="#c48a1f"/><stop offset="0.84" stop-color="#985e01"/><stop offset="0.9" stop-color="#dea221"/><stop offset="0.935" stop-color="#fdec8c"/><stop offset="0.98" stop-color="#b47915"/></linearGradient>
+    <linearGradient id="g-cinta" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1671" y2="0"><stop offset="0" stop-color="#955c00"/><stop offset="0.036" stop-color="#dda427"/><stop offset="0.07" stop-color="#fde177"/><stop offset="0.12" stop-color="#c58821"/><stop offset="0.24" stop-color="#8f5605"/><stop offset="0.34" stop-color="#c98c1c"/><stop offset="0.42" stop-color="#fbdf74"/><stop offset="0.48" stop-color="#ac700f"/><stop offset="0.6" stop-color="#f7d160"/><stop offset="0.72" stop-color="#c48a1f"/><stop offset="0.84" stop-color="#985e01"/><stop offset="0.9" stop-color="#dea221"/><stop offset="0.935" stop-color="#f0c95c"/><stop offset="0.98" stop-color="#b47915"/></linearGradient>
     <linearGradient id="g-cinta-sup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9b43e"/><stop offset="0.16" stop-color="#ffdf7c"/><stop offset="0.42" stop-color="#d39524"/><stop offset="0.75" stop-color="#b87812"/><stop offset="1" stop-color="#f6cf62"/></linearGradient>
     <linearGradient id="g-pliegue-oro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f9c746"/><stop offset="0.35" stop-color="#9b5f05"/><stop offset="0.7" stop-color="#6d3f02"/><stop offset="1" stop-color="#d99a22"/></linearGradient>
-    <linearGradient id="g-linea" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1671" y2="0"><stop offset="0" stop-color="#d99a22"/><stop offset="0.12" stop-color="#fff0a6"/><stop offset="0.3" stop-color="#e3aa36"/><stop offset="0.55" stop-color="#f6cf62"/><stop offset="0.62" stop-color="#ffeeaa"/><stop offset="0.8" stop-color="#d99a22"/><stop offset="0.88" stop-color="#fff0a6"/><stop offset="1" stop-color="#e0a02a"/></linearGradient>
-    <linearGradient id="g-divisor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6a520"/><stop offset="0.2" stop-color="#d08c14"/><stop offset="0.32" stop-color="#fff0a0"/><stop offset="0.42" stop-color="#d9961a"/><stop offset="0.55" stop-color="#945400"/><stop offset="0.68" stop-color="#8a4d00"/><stop offset="0.82" stop-color="#f2b935"/><stop offset="1" stop-color="#ffe27a"/></linearGradient>
+    <linearGradient id="g-linea" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1671" y2="0"><stop offset="0" stop-color="#d99a22"/><stop offset="0.14" stop-color="#efc355"/><stop offset="0.34" stop-color="#dda334"/><stop offset="0.56" stop-color="#f0c558"/><stop offset="0.8" stop-color="#d99a22"/><stop offset="0.9" stop-color="#efc355"/><stop offset="1" stop-color="#e0a02a"/></linearGradient>
+    <linearGradient id="g-divisor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6a520"/><stop offset="0.2" stop-color="#d99a20"/><stop offset="0.32" stop-color="#f2c650"/><stop offset="0.44" stop-color="#cf8d18"/><stop offset="0.55" stop-color="#945400"/><stop offset="0.68" stop-color="#8a4d00"/><stop offset="0.82" stop-color="#f2b935"/><stop offset="1" stop-color="#ffe27a"/></linearGradient>
     <linearGradient id="g-barra-nav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#010a1a"/><stop offset="1" stop-color="#02122a"/></linearGradient>
     <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d6a02c"/><stop offset="0.12" stop-color="#ffe079"/><stop offset="0.3" stop-color="#bf8a22"/><stop offset="0.5" stop-color="#ffe684"/><stop offset="0.68" stop-color="#c08a24"/><stop offset="0.88" stop-color="#f8d164"/><stop offset="1" stop-color="#a8701a"/></linearGradient>
     <linearGradient id="g-barra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="0.5" stop-color="#f2b92c"/><stop offset="1" stop-color="#cf8f12"/></linearGradient>
@@ -32,11 +36,17 @@
     <linearGradient id="g-hoja1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf1e4"/><stop offset="0.6" stop-color="#ffe9c4"/><stop offset="1" stop-color="#fffbe8"/></linearGradient>
     <linearGradient id="g-hoja2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5e3cc"/><stop offset="0.45" stop-color="#b08b6a"/><stop offset="1" stop-color="#ffd996"/></linearGradient>
     <linearGradient id="g-hoja3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eed8bd"/><stop offset="0.4" stop-color="#8f6e54"/><stop offset="1" stop-color="#d9a765"/></linearGradient>
-    <radialGradient id="g-destello" ><stop offset="0" stop-color="#fffef4"/><stop offset="0.08" stop-color="#fff3b8" stop-opacity="1"/><stop offset="0.2" stop-color="#ffd35a" stop-opacity="0.85"/><stop offset="0.38" stop-color="#ffb22c" stop-opacity="0.45"/><stop offset="0.66" stop-color="#e08a10" stop-opacity="0.14"/><stop offset="1" stop-color="#e08a10" stop-opacity="0"/></radialGradient>
     <radialGradient id="g-destello-ancho" ><stop offset="0" stop-color="#ffcf66" stop-opacity="0.9"/><stop offset="0.5" stop-color="#ffb02e" stop-opacity="0.5"/><stop offset="1" stop-color="#e08a10" stop-opacity="0"/></radialGradient>
     <radialGradient id="g-halo" ><stop offset="0" stop-color="#14507f" stop-opacity="0.34"/><stop offset="0.6" stop-color="#0b3866" stop-opacity="0.22"/><stop offset="1" stop-color="#0b3866" stop-opacity="0"/></radialGradient>
     <radialGradient id="g-aura" ><stop offset="0" stop-color="#ffc24a" stop-opacity="0.75"/><stop offset="0.4" stop-color="#e08a10" stop-opacity="0.32"/><stop offset="1" stop-color="#e08a10" stop-opacity="0"/></radialGradient>
     <radialGradient id="g-reflejo" ><stop offset="0" stop-color="#ffc566" stop-opacity="0.95"/><stop offset="0.35" stop-color="#d08a2a" stop-opacity="0.6"/><stop offset="1" stop-color="#c57f22" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g-halo-luz" ><stop offset="0" stop-color="#ffe9a8" stop-opacity="0.55"/><stop offset="0.3" stop-color="#ffcf66" stop-opacity="0.26"/><stop offset="0.65" stop-color="#ffb52e" stop-opacity="0.08"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g-reflejo-oro" ><stop offset="0" stop-color="#fffbe0" stop-opacity="0.9"/><stop offset="0.35" stop-color="#fff0b0" stop-opacity="0.5"/><stop offset="1" stop-color="#ffe48c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g-tapa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14396f"/><stop offset="0.5" stop-color="#0c2954"/><stop offset="1" stop-color="#081d42"/></linearGradient>
+    <linearGradient id="g-hoja-izq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf1e4"/><stop offset="0.6" stop-color="#ffe9c4"/><stop offset="1" stop-color="#fff4d6"/></linearGradient>
+    <linearGradient id="g-hoja-der" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff4d6"/><stop offset="0.4" stop-color="#ffe9c4"/><stop offset="1" stop-color="#fbf1e4"/></linearGradient>
+    <linearGradient id="g-hoja2-der" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd996"/><stop offset="0.55" stop-color="#b08b6a"/><stop offset="1" stop-color="#f5e3cc"/></linearGradient>
+    <linearGradient id="g-hoja3-der" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9a765"/><stop offset="0.6" stop-color="#8f6e54"/><stop offset="1" stop-color="#eed8bd"/></linearGradient>
     <radialGradient id="g-sombra" ><stop offset="0" stop-color="#000409" stop-opacity="0.95"/><stop offset="0.7" stop-color="#000409" stop-opacity="0.7"/><stop offset="1" stop-color="#000409" stop-opacity="0"/></radialGradient>
     <radialGradient id="g-luz" ><stop offset="0" stop-color="#fffce8" stop-opacity="1"/><stop offset="0.4" stop-color="#ffe7a8" stop-opacity="0.65"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient>
     <radialGradient id="g-nucleo" ><stop offset="0" stop-color="#fff"/><stop offset="0.4" stop-color="#fffbe6" stop-opacity="0.95"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
@@ -46,7 +56,7 @@
     <radialGradient id="g-p3" gradientUnits="userSpaceOnUse" cx="62" cy="310" r="200"><stop offset="0" stop-color="#0b4a86" stop-opacity="0.55"/><stop offset="0.3" stop-color="#08325f" stop-opacity="0.396"/><stop offset="0.65" stop-color="#052446" stop-opacity="0.165"/><stop offset="1" stop-color="#04203d" stop-opacity="0"/></radialGradient>
     <radialGradient id="g-p4" gradientUnits="userSpaceOnUse" cx="285" cy="655" r="230"><stop offset="0" stop-color="#0b4a86" stop-opacity="0.32"/><stop offset="0.3" stop-color="#08325f" stop-opacity="0.2304"/><stop offset="0.65" stop-color="#052446" stop-opacity="0.096"/><stop offset="1" stop-color="#04203d" stop-opacity="0"/></radialGradient>
     <radialGradient id="g-p5" gradientUnits="userSpaceOnUse" cx="235" cy="757" r="270"><stop offset="0" stop-color="#0b4a86" stop-opacity="0.6"/><stop offset="0.3" stop-color="#08325f" stop-opacity="0.432"/><stop offset="0.65" stop-color="#052446" stop-opacity="0.18"/><stop offset="1" stop-color="#04203d" stop-opacity="0"/></radialGradient>
-    <filter id="f-brillo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4.5"/></filter><clipPath id="c-suelo"><rect x="130" y="861" width="600" height="80"/></clipPath>
+    <filter id="f-brillo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4.5"/></filter><clipPath id="c-suelo"><rect x="130" y="861" width="600" height="80"/></clipPath><clipPath id="c-divisor"><path d="M905 82L916 82C890 200 868 300 858 370C835 520 790 760 752 908L733 912C770 770 812 560 832 440C845 340 870 230 905 82Z"/></clipPath><clipPath id="c-onda-a1"><path d="M0 845C60 832 140 838 200 862C280 900 350 933 440 934C350 931 280 903 200 878C120 866 60 874 0 891Z"/></clipPath><clipPath id="c-onda-b1"><path d="M600 941C680 922 760 903 870 900C1000 896 1100 915 1250 922C1450 930 1580 902 1671 868V906C1580 936 1420 940 1230 932C1100 925 980 908 880 912C800 916 740 930 690 941Z"/></clipPath><clipPath id="c-onda-a2"><path d="M0 838C60 825 130 828 200 842C290 862 380 905 490 905C400 905 330 893 245 874C165 858 80 862 0 906Z"/></clipPath><clipPath id="c-onda-b2"><path d="M430 941C560 905 650 868 820 868C950 868 1050 897 1200 909C1400 925 1560 890 1671 830V884C1560 925 1400 931 1240 922C1080 910 960 878 850 880C740 884 650 915 580 941Z"/></clipPath><clipPath id="c-cinta-sup"><path d="M0 88C90 79 180 78 290 78.4V82.6C190 86 80 102 0 132Z"/></clipPath><clipPath id="c-pliegue-oro"><path d="M0 131C80 100 190 86 290 80C190 92 80 124 0 172Z"/></clipPath>
   </defs>
     <symbol id="i-libro" viewBox="0 0 48 38"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M24 8C19 3 12 2 6 3V27C12 26 19 27 24 32C29 27 36 26 42 27V3C36 2 29 3 24 8ZV32M6 7.5H2.5V31.5C10 30 18 30 22 33.6Q24 35.5 26 33.6C30 30 38 30 45.5 31.5V7.5H42"/></g></symbol>
     <symbol id="i-casa" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 25L24 6L44 25M10 20V42H19V30H29V42H38V20M34 15V9H38V19"/></g></symbol>
@@ -67,9 +77,8 @@
   <svg class="barra__oro" viewBox="0 0 1671 200" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 0H1671V38C1660 64 1645 81 1605 81H0Z" fill="url(#g-barra-nav)"/>
     <g class="cinta-sup"><path d="M0 131C80 100 190 86 290 80C190 92 80 124 0 172Z" fill="url(#g-pliegue-oro)"/><path d="M0 88C90 79 180 78 290 78.4V82.6C190 86 80 102 0 132Z" fill="url(#g-cinta-sup)"/>
-    <g fill="none" stroke="#ffe48c" stroke-width="1.8"><path d="M0 132C80 100 190 85 290 80"/><path d="M0 172C80 124 190 92 290 80"/></g></g>
-    <path d="M286 80.5H1605C1645 80.5 1660 64 1671 38" fill="none" stroke="url(#g-linea)" stroke-width="4.2"/>
-    <ellipse cx="355" cy="80.5" rx="120" ry="22" fill="url(#g-destello)"/><ellipse cx="1120" cy="80.5" rx="120" ry="20" fill="url(#g-destello)"/><ellipse cx="1500" cy="80.5" rx="100" ry="16" fill="url(#g-destello)"/>
+    <g fill="none" stroke="#ffe48c" stroke-width="1.8"><path class="filo" data-metal="c-cinta-sup" d="M0 132C80 100 190 85 290 80"/><path class="filo" data-metal="c-pliegue-oro" d="M0 172C80 124 190 92 290 80"/></g></g>
+    <path class="filo" d="M286 80.5H1605C1645 80.5 1660 64 1671 38" fill="none" stroke="url(#g-linea)" stroke-width="4.2"/>
   </svg>
   <p class="marca"><svg><use href="#i-libro"/></svg><span>Portafolio Académico</span></p>
   <div class="pestanas" role="tablist" aria-label="Secciones del portafolio">
@@ -89,42 +98,35 @@
   <section class="seccion activa" id="sec-inicio" role="tabpanel" aria-labelledby="tab-inicio">
     <svg class="fondo fondo--inicio" viewBox="0 0 1671 941" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 812H775L745 941H0Z" fill="url(#g-suelo)"/><path d="M0 505C90 640 150 740 205 806L190 810C120 770 50 730 0 710Z" fill="url(#g-pliegue1)"/><path d="M0 505C90 640 150 740 205 806" fill="none" stroke="#2f7cc4" stroke-opacity=".55" stroke-width="1.5"/>
-      <path d="M905 82L916 82C890 200 868 300 858 370C835 520 790 760 752 908L733 912C770 770 812 560 832 440C845 340 870 230 905 82Z" fill="url(#g-divisor)"/><path d="M916 82C890 200 868 300 858 370C835 520 790 760 752 908" fill="none" stroke="#ffe48c" stroke-width="2"/><ellipse cx="849" cy="352" rx="24" ry="95" fill="url(#g-destello)"/>
-      <path d="M0 845C60 832 140 838 200 862C280 900 350 933 440 934C350 931 280 903 200 878C120 866 60 874 0 891Z" fill="url(#g-cinta)"/><path d="M0 845C60 832 140 838 200 862C280 900 350 933 440 934" fill="none" stroke="#ffeaa0" stroke-width="1.6"/>
-      <path d="M600 941C680 922 760 903 870 900C1000 896 1100 915 1250 922C1450 930 1580 902 1671 868V906C1580 936 1420 940 1230 932C1100 925 980 908 880 912C800 916 740 930 690 941Z" fill="url(#g-cinta)"/><path d="M600 941C680 922 760 903 870 900C1000 896 1100 915 1250 922C1450 930 1580 902 1671 868" fill="none" stroke="#ffeaa0" stroke-width="1.8"/><ellipse cx="1590" cy="902" rx="120" ry="32" fill="url(#g-destello)"/>
+      <path d="M905 82L916 82C890 200 868 300 858 370C835 520 790 760 752 908L733 912C770 770 812 560 832 440C845 340 870 230 905 82Z" fill="url(#g-divisor)"/><path class="filo" data-metal="c-divisor" d="M916 82C890 200 868 300 858 370C835 520 790 760 752 908" fill="none" stroke="#ffe48c" stroke-width="2"/>
+      <path d="M0 845C60 832 140 838 200 862C280 900 350 933 440 934C350 931 280 903 200 878C120 866 60 874 0 891Z" fill="url(#g-cinta)"/><path class="filo" data-metal="c-onda-a1" d="M0 845C60 832 140 838 200 862C280 900 350 933 440 934" fill="none" stroke="#ffeaa0" stroke-width="1.6"/>
+      <path d="M600 941C680 922 760 903 870 900C1000 896 1100 915 1250 922C1450 930 1580 902 1671 868V906C1580 936 1420 940 1230 932C1100 925 980 908 880 912C800 916 740 930 690 941Z" fill="url(#g-cinta)"/><path class="filo" data-metal="c-onda-b1" d="M600 941C680 922 760 903 870 900C1000 896 1100 915 1250 922C1450 930 1580 902 1671 868" fill="none" stroke="#ffeaa0" stroke-width="1.8"/>
     </svg>
 
     <p class="etiqueta oro pos" style="--x:438;--y:169.5">TRABAJO DE GRADO<i></i>INVESTIGACIÓN EDUCATIVA</p>
     <h1 class="pos" style="--x:434;--y:369">Fortalecimiento de la comprensión lectora literal e inferencial a través del aprendizaje basado en secuencias didácticas transmedia y la literatura infantil en estudiantes del grado segundo de la Institución Educativa Guacacallo de Pitalito, Huila.</h1>
     <div class="adorno adorno--libro pos" style="--x:430;--y:557" aria-hidden="true"><svg><use href="#i-libro"/></svg></div>
-    <svg class="ilustracion pos" style="--x:430;--y:760.5" viewBox="130 582 600 360" aria-hidden="true">
-        <ellipse cx="430" cy="864" rx="300" ry="17" fill="url(#g-sombra)"/>
-        <ellipse cx="430" cy="866" rx="150" ry="70" fill="url(#g-reflejo)" clip-path="url(#c-suelo)"/>
-        <ellipse cx="430" cy="765" rx="215" ry="125" fill="url(#g-aura)"/>
-        <g filter="url(#f-brillo)" fill="none" stroke="#ffb92e" stroke-width="4" opacity="1"><path d="M243 694C300 698 335 716 356 740M310 689C345 701 372 728 388 752M347 662C385 682 409 716 417 754"/><g transform="translate(866 0) scale(-1 1)"><path d="M243 694C300 698 335 716 356 740M310 689C345 701 372 728 388 752M347 662C385 682 409 716 417 754"/></g><path d="M430 673V775"/><path d="M200.1 647.2Q206 644 211.9 647.2L237.1 660.8Q243 664 243.0 670.7L243.0 699.3Q243 706 237.1 709.2L211.9 722.8Q206 726 200.1 722.8L174.9 709.2Q169 706 169.0 699.3L169.0 670.7Q169 664 174.9 660.8Z" /><path d="M304.1 610.2Q310 607 315.9 610.2L341.1 623.8Q347 627 347.0 633.7L347.0 662.3Q347 669 341.1 672.2L315.9 685.8Q310 689 304.1 685.8L278.9 672.2Q273 669 273.0 662.3L273.0 633.7Q273 627 278.9 623.8Z" /><path d="M424.1 593.2Q430 590 435.9 593.2L461.1 606.8Q467 610 467.0 616.7L467.0 645.3Q467 652 461.1 655.2L435.9 668.8Q430 672 424.1 668.8L398.9 655.2Q393 652 393.0 645.3L393.0 616.7Q393 610 398.9 606.8Z" /><path d="M547.1 610.2Q553 607 558.9 610.2L584.1 623.8Q590 627 590.0 633.7L590.0 662.3Q590 669 584.1 672.2L558.9 685.8Q553 689 547.1 685.8L521.9 672.2Q516 669 516.0 662.3L516.0 633.7Q516 627 521.9 623.8Z" /><path d="M654.1 645.2Q660 642 665.9 645.2L691.1 658.8Q697 662 697.0 668.7L697.0 697.3Q697 704 691.1 707.2L665.9 720.8Q660 724 654.1 720.8L628.9 707.2Q623 704 623.0 697.3L623.0 668.7Q623 662 628.9 658.8Z" /></g>
-        <g fill="none" stroke="#ffd766" stroke-width="1.8"><path d="M243 694C300 698 335 716 356 740M310 689C345 701 372 728 388 752M347 662C385 682 409 716 417 754"/><g transform="translate(866 0) scale(-1 1)"><path d="M243 694C300 698 335 716 356 740M310 689C345 701 372 728 388 752M347 662C385 682 409 716 417 754"/></g><path d="M430 673V775" stroke-width="2.4"/><path d="M200.1 647.2Q206 644 211.9 647.2L237.1 660.8Q243 664 243.0 670.7L243.0 699.3Q243 706 237.1 709.2L211.9 722.8Q206 726 200.1 722.8L174.9 709.2Q169 706 169.0 699.3L169.0 670.7Q169 664 174.9 660.8Z" fill="#021326" fill-opacity=".75"/><path d="M304.1 610.2Q310 607 315.9 610.2L341.1 623.8Q347 627 347.0 633.7L347.0 662.3Q347 669 341.1 672.2L315.9 685.8Q310 689 304.1 685.8L278.9 672.2Q273 669 273.0 662.3L273.0 633.7Q273 627 278.9 623.8Z" fill="#021326" fill-opacity=".75"/><path d="M424.1 593.2Q430 590 435.9 593.2L461.1 606.8Q467 610 467.0 616.7L467.0 645.3Q467 652 461.1 655.2L435.9 668.8Q430 672 424.1 668.8L398.9 655.2Q393 652 393.0 645.3L393.0 616.7Q393 610 398.9 606.8Z" fill="#021326" fill-opacity=".75"/><path d="M547.1 610.2Q553 607 558.9 610.2L584.1 623.8Q590 627 590.0 633.7L590.0 662.3Q590 669 584.1 672.2L558.9 685.8Q553 689 547.1 685.8L521.9 672.2Q516 669 516.0 662.3L516.0 633.7Q516 627 521.9 623.8Z" fill="#021326" fill-opacity=".75"/><path d="M654.1 645.2Q660 642 665.9 645.2L691.1 658.8Q697 662 697.0 668.7L697.0 697.3Q697 704 691.1 707.2L665.9 720.8Q660 724 654.1 720.8L628.9 707.2Q623 704 623.0 697.3L623.0 668.7Q623 662 628.9 658.8Z" fill="#021326" fill-opacity=".75"/></g>
-        <g fill="#fff0b0"><circle cx="243" cy="694" r="3"/><circle cx="310" cy="689" r="3"/><circle cx="347" cy="662" r="3"/><circle cx="430" cy="673" r="3"/><circle cx="516" cy="662" r="3"/><circle cx="553" cy="689" r="3"/><circle cx="623" cy="694" r="3"/></g>
-        <svg x="180.0" y="664.5" width="52" height="41" color="#f6f7fb"><use href="#i-libro"/></svg><svg x="286.0" y="628.0" width="48" height="40" color="#f6f7fb"><use href="#i-video"/></svg><svg x="401.0" y="609.5" width="58" height="43" color="#f6f7fb"><use href="#i-portatil"/></svg><svg x="525.0" y="627.0" width="56" height="42" color="#f6f7fb"><use href="#i-mando"/></svg><svg x="637.5" y="660.5" width="45" height="45" color="#f6f7fb"><use href="#i-lista"/></svg>
-        <!-- Libro: una mitad dibujada y su reflejo -->
-        <path d="M394 847C400 864 458 864 464 847" fill="#071a3a" stroke="#6f7f9c" stroke-width="2"/>
-        <g id="media-pagina">
-        <path d="M151 853L192 806L415 838L396 853Q398 859 390 859L160 860Q148 860 151 853Z" fill="#0b2757"/>
-        <path d="M152 854L394 847" stroke="#3f74b8" stroke-width="1.6"/>
-        <path d="M158 853C245 838 345 829 402 848L395 853Z" fill="#05060c"/>
-        <path d="M192 814C275 792 368 798 414 841L402 847C345 824 245 832 165 848Z" fill="url(#g-canto)"/><path d="M191.0 815.3C273.8 793.5 367.1 799.0 413.5 841.2" stroke="#3d2a1b" stroke-opacity="0.38" stroke-width="0.6" fill="none"/><path d="M188.9 817.9C271.5 796.6 365.3 801.0 412.6 841.7" stroke="#3d2a1b" stroke-opacity="0.38" stroke-width="0.6" fill="none"/><path d="M186.8 820.5C269.2 799.7 363.6 803.0 411.7 842.2" stroke="#3d2a1b" stroke-opacity="0.38" stroke-width="0.6" fill="none"/><path d="M184.7 823.2C266.9 802.8 361.8 805.0 410.8 842.6" stroke="#3d2a1b" stroke-opacity="0.38" stroke-width="0.6" fill="none"/><path d="M182.7 825.8C264.6 805.8 360.0 807.0 409.8 843.1" stroke="#3d2a1b" stroke-opacity="0.38" stroke-width="0.6" fill="none"/><path d="M180.6 828.4C262.3 808.9 358.3 809.0 408.9 843.5" stroke="#3d2a1b" stroke-opacity="0.38" stroke-width="0.6" fill="none"/><path d="M178.5 831.0C260.0 812.0 356.5 811.0 408.0 844.0" stroke="#3d2a1b" stroke-opacity="0.38" stroke-width="0.6" fill="none"/><path d="M176.4 833.6C257.7 815.1 354.7 813.0 407.1 844.5" stroke="#3d2a1b" stroke-opacity="0.38" stroke-width="0.6" fill="none"/><path d="M174.3 836.2C255.4 818.2 353.0 815.0 406.2 844.9" stroke="#3d2a1b" stroke-opacity="0.38" stroke-width="0.6" fill="none"/><path d="M172.3 838.8C253.1 821.2 351.2 817.0 405.2 845.4" stroke="#3d2a1b" stroke-opacity="0.38" stroke-width="0.6" fill="none"/><path d="M170.2 841.5C250.8 824.3 349.4 819.0 404.3 845.8" stroke="#3d2a1b" stroke-opacity="0.38" stroke-width="0.6" fill="none"/><path d="M168.1 844.1C248.5 827.4 347.7 821.0 403.4 846.3" stroke="#3d2a1b" stroke-opacity="0.38" stroke-width="0.6" fill="none"/><path d="M166.0 846.7C246.2 830.5 345.9 823.0 402.5 846.8" stroke="#3d2a1b" stroke-opacity="0.38" stroke-width="0.6" fill="none"/><path d="M190.1 816.4C272.9 794.9 366.4 799.9 413.1 841.4" stroke="#fff1da" stroke-opacity="0.3" stroke-width="0.5" fill="none"/><path d="M186.2 821.3C268.6 800.6 363.1 803.6 411.4 842.3" stroke="#fff1da" stroke-opacity="0.3" stroke-width="0.5" fill="none"/><path d="M182.4 826.1C264.3 806.3 359.8 807.3 409.7 843.1" stroke="#fff1da" stroke-opacity="0.3" stroke-width="0.5" fill="none"/><path d="M178.5 831.0C260.0 812.0 356.5 811.0 408.0 844.0" stroke="#fff1da" stroke-opacity="0.3" stroke-width="0.5" fill="none"/><path d="M174.6 835.9C255.7 817.7 353.2 814.7 406.3 844.9" stroke="#fff1da" stroke-opacity="0.3" stroke-width="0.5" fill="none"/><path d="M170.8 840.7C251.4 823.4 349.9 818.4 404.6 845.7" stroke="#fff1da" stroke-opacity="0.3" stroke-width="0.5" fill="none"/><path d="M166.9 845.6C247.1 829.1 346.6 822.1 402.9 846.6" stroke="#fff1da" stroke-opacity="0.3" stroke-width="0.5" fill="none"/>
-        <path d="M191 813C275 787 376 794 425 835L414 841C368 798 275 792 192 814Z" fill="#120c0a"/>
-        <path d="M203 788C285 770 388 782 428 832L425 835C376 794 275 787 191 813Z" fill="url(#g-hoja3)"/><path d="M202.0 790.1C284.2 771.4 387.0 783.0 427.8 832.2" stroke="#4a3222" stroke-opacity="0.3" stroke-width="0.6" fill="none"/><path d="M200.0 794.2C282.5 774.2 385.0 785.0 427.2 832.8" stroke="#4a3222" stroke-opacity="0.3" stroke-width="0.6" fill="none"/><path d="M198.0 798.4C280.8 777.1 383.0 787.0 426.8 833.2" stroke="#4a3222" stroke-opacity="0.3" stroke-width="0.6" fill="none"/><path d="M196.0 802.6C279.2 779.9 381.0 789.0 426.2 833.8" stroke="#4a3222" stroke-opacity="0.3" stroke-width="0.6" fill="none"/><path d="M194.0 806.8C277.5 782.8 379.0 791.0 425.8 834.2" stroke="#4a3222" stroke-opacity="0.3" stroke-width="0.6" fill="none"/><path d="M192.0 810.9C275.8 785.6 377.0 793.0 425.2 834.8" stroke="#4a3222" stroke-opacity="0.3" stroke-width="0.6" fill="none"/>
-        <path d="M205 789C290 776 378 790 424 832C372 800 285 789 214 800Z" fill="#1a100b" opacity=".55"/>
-        <path d="M226 756C305 743 396 772 429 830L428 832C388 782 285 770 203 788Z" fill="url(#g-hoja2)"/><path d="M223.7 759.2C303.0 745.7 395.2 773.0 428.9 830.2" stroke="#7a5538" stroke-opacity="0.25" stroke-width="0.6" fill="none"/><path d="M219.1 765.6C299.0 751.1 393.6 775.0 428.7 830.6" stroke="#7a5538" stroke-opacity="0.25" stroke-width="0.6" fill="none"/><path d="M214.5 772.0C295.0 756.5 392.0 777.0 428.5 831.0" stroke="#7a5538" stroke-opacity="0.25" stroke-width="0.6" fill="none"/><path d="M209.9 778.4C291.0 761.9 390.4 779.0 428.3 831.4" stroke="#7a5538" stroke-opacity="0.25" stroke-width="0.6" fill="none"/><path d="M205.3 784.8C287.0 767.3 388.8 781.0 428.1 831.8" stroke="#7a5538" stroke-opacity="0.25" stroke-width="0.6" fill="none"/>
-        <path d="M230 757C308 747 390 778 426 829C380 782 300 757 226 764Z" fill="#2a190f" opacity=".5"/>
-        <path d="M226 756L260 730C332 726 398 742 429 776V830C396 772 305 743 226 756Z" fill="url(#g-hoja1)"/>
-        <path d="M226.0 756.0C305.0 743.0 396.0 772.0 429.0 830.0" stroke="#fffaf0" stroke-width="1.6" fill="none"/><path d="M203.0 788.0C285.0 770.0 388.0 782.0 428.0 832.0" stroke="#f3dfc4" stroke-width="1.3" fill="none"/><path d="M191.0 813.0C275.0 787.0 376.0 794.0 425.0 835.0" stroke="#d9bd9b" stroke-width="1" fill="none"/>
-        <path d="M165 848L192 813L203 788L226 756" stroke="#ead3b4" stroke-width="1" fill="none" opacity=".7"/>
+    <svg class="ilustracion pos" id="ilustracion" style="--x:430;--y:760.5" viewBox="130 582 600 360" aria-hidden="true">
+        <ellipse id="sombra-libro" cx="430" cy="864" rx="300" ry="17" fill="url(#g-sombra)"/>
+        <g class="luz"><ellipse cx="430" cy="866" rx="150" ry="70" fill="url(#g-reflejo)" clip-path="url(#c-suelo)"/>
+        <ellipse cx="430" cy="765" rx="215" ry="125" fill="url(#g-aura)"/></g>
+        <!-- Resplandor y lineas de conexion -->
+        <g class="resplandor" filter="url(#f-brillo)" fill="none" stroke="#ffb92e" stroke-width="4"><path d="M243 694C300 698 335 716 356 740"/><path transform="translate(206 685)" d="M-5.9 -37.8Q0 -41 5.9 -37.8L31.1 -24.2Q37 -21 37.0 -14.3L37.0 14.3Q37 21 31.1 24.2L5.9 37.8Q0 41 -5.9 37.8L-31.1 24.2Q-37 21 -37.0 14.3L-37.0 -14.3Q-37 -21 -31.1 -24.2Z"/><path d="M310 689C345 701 372 728 388 752"/><path d="M347 662C385 682 409 716 417 754"/><path transform="translate(310 648)" d="M-5.9 -37.8Q0 -41 5.9 -37.8L31.1 -24.2Q37 -21 37.0 -14.3L37.0 14.3Q37 21 31.1 24.2L5.9 37.8Q0 41 -5.9 37.8L-31.1 24.2Q-37 21 -37.0 14.3L-37.0 -14.3Q-37 -21 -31.1 -24.2Z"/><path d="M430 673V775"/><path transform="translate(430 631)" d="M-5.9 -37.8Q0 -41 5.9 -37.8L31.1 -24.2Q37 -21 37.0 -14.3L37.0 14.3Q37 21 31.1 24.2L5.9 37.8Q0 41 -5.9 37.8L-31.1 24.2Q-37 21 -37.0 14.3L-37.0 -14.3Q-37 -21 -31.1 -24.2Z"/><path d="M556 689C521 701 494 728 478 752"/><path d="M519 662C481 682 457 716 449 754"/><path transform="translate(553 648)" d="M-5.9 -37.8Q0 -41 5.9 -37.8L31.1 -24.2Q37 -21 37.0 -14.3L37.0 14.3Q37 21 31.1 24.2L5.9 37.8Q0 41 -5.9 37.8L-31.1 24.2Q-37 21 -37.0 14.3L-37.0 -14.3Q-37 -21 -31.1 -24.2Z"/><path d="M623 694C566 698 531 716 510 740"/><path transform="translate(660 683)" d="M-5.9 -37.8Q0 -41 5.9 -37.8L31.1 -24.2Q37 -21 37.0 -14.3L37.0 14.3Q37 21 31.1 24.2L5.9 37.8Q0 41 -5.9 37.8L-31.1 24.2Q-37 21 -37.0 14.3L-37.0 -14.3Q-37 -21 -31.1 -24.2Z"/></g>
+        <g fill="none" stroke="#ffd766" stroke-width="1.8"><path class="conexion" style="--i:3" pathLength="1" d="M243 694C300 698 335 716 356 740"/><path class="conexion" style="--i:1" pathLength="1" d="M310 689C345 701 372 728 388 752"/><path class="conexion" style="--i:1" pathLength="1" d="M347 662C385 682 409 716 417 754"/><path class="conexion" style="--i:0" pathLength="1" d="M430 673V775" stroke-width="2.4"/><path class="conexion" style="--i:2" pathLength="1" d="M556 689C521 701 494 728 478 752"/><path class="conexion" style="--i:2" pathLength="1" d="M519 662C481 682 457 716 449 754"/><path class="conexion" style="--i:4" pathLength="1" d="M623 694C566 698 531 716 510 740"/></g>
+        <g fill="#fff0b0"><circle class="nodo" style="--i:3" cx="243" cy="694" r="3"/><circle class="nodo" style="--i:1" cx="310" cy="689" r="3"/><circle class="nodo" style="--i:1" cx="347" cy="662" r="3"/><circle class="nodo" style="--i:0" cx="430" cy="673" r="3"/><circle class="nodo" style="--i:2" cx="516" cy="662" r="3"/><circle class="nodo" style="--i:2" cx="553" cy="689" r="3"/><circle class="nodo" style="--i:4" cx="623" cy="694" r="3"/></g>
+        <!-- Libro vectorial: tapas, lomo, hojas, sombras y contornos son <path> independientes que crea
+             y mueve assets/js/animacion-inicio.js; al terminar de abrirse quedan esas mismas piezas -->
+        <g id="libro-3d" class="libro"></g>
+        <g class="luz"><g class="luz-viva"><ellipse cx="429" cy="772" rx="125" ry="84" fill="url(#g-luz)"/>
+        <ellipse cx="429" cy="770" rx="34" ry="30" fill="url(#g-nucleo)"/></g></g>
+        <!-- Recursos: cada icono nace en el centro del libro (--dx, --dy) -->
+        <g>
+          <g transform="translate(206 685)"><g class="recurso" style="--i:3;--dx:224px;--dy:83px"><path d="M-5.9 -37.8Q0 -41 5.9 -37.8L31.1 -24.2Q37 -21 37.0 -14.3L37.0 14.3Q37 21 31.1 24.2L5.9 37.8Q0 41 -5.9 37.8L-31.1 24.2Q-37 21 -37.0 14.3L-37.0 -14.3Q-37 -21 -31.1 -24.2Z" fill="#021326" fill-opacity=".75" stroke="#ffd766" stroke-width="1.8"/><svg x="-26.0" y="-20.5" width="52" height="41" color="#f6f7fb"><use href="#i-libro"/></svg></g></g>
+          <g transform="translate(310 648)"><g class="recurso" style="--i:1;--dx:120px;--dy:120px"><path d="M-5.9 -37.8Q0 -41 5.9 -37.8L31.1 -24.2Q37 -21 37.0 -14.3L37.0 14.3Q37 21 31.1 24.2L5.9 37.8Q0 41 -5.9 37.8L-31.1 24.2Q-37 21 -37.0 14.3L-37.0 -14.3Q-37 -21 -31.1 -24.2Z" fill="#021326" fill-opacity=".75" stroke="#ffd766" stroke-width="1.8"/><svg x="-24.0" y="-20.0" width="48" height="40" color="#f6f7fb"><use href="#i-video"/></svg></g></g>
+          <g transform="translate(430 631)"><g class="recurso" style="--i:0;--dx:0px;--dy:137px"><path d="M-5.9 -37.8Q0 -41 5.9 -37.8L31.1 -24.2Q37 -21 37.0 -14.3L37.0 14.3Q37 21 31.1 24.2L5.9 37.8Q0 41 -5.9 37.8L-31.1 24.2Q-37 21 -37.0 14.3L-37.0 -14.3Q-37 -21 -31.1 -24.2Z" fill="#021326" fill-opacity=".75" stroke="#ffd766" stroke-width="1.8"/><svg x="-29.0" y="-21.5" width="58" height="43" color="#f6f7fb"><use href="#i-portatil"/></svg></g></g>
+          <g transform="translate(553 648)"><g class="recurso" style="--i:2;--dx:-123px;--dy:120px"><path d="M-5.9 -37.8Q0 -41 5.9 -37.8L31.1 -24.2Q37 -21 37.0 -14.3L37.0 14.3Q37 21 31.1 24.2L5.9 37.8Q0 41 -5.9 37.8L-31.1 24.2Q-37 21 -37.0 14.3L-37.0 -14.3Q-37 -21 -31.1 -24.2Z" fill="#021326" fill-opacity=".75" stroke="#ffd766" stroke-width="1.8"/><svg x="-28.0" y="-21.0" width="56" height="42" color="#f6f7fb"><use href="#i-mando"/></svg></g></g>
+          <g transform="translate(660 683)"><g class="recurso" style="--i:4;--dx:-230px;--dy:85px"><path d="M-5.9 -37.8Q0 -41 5.9 -37.8L31.1 -24.2Q37 -21 37.0 -14.3L37.0 14.3Q37 21 31.1 24.2L5.9 37.8Q0 41 -5.9 37.8L-31.1 24.2Q-37 21 -37.0 14.3L-37.0 -14.3Q-37 -21 -31.1 -24.2Z" fill="#021326" fill-opacity=".75" stroke="#ffd766" stroke-width="1.8"/><svg x="-22.5" y="-22.5" width="45" height="45" color="#f6f7fb"><use href="#i-lista"/></svg></g></g>
         </g>
-        <use href="#media-pagina" transform="translate(858 0) scale(-1 1)"/>
-        <path d="M402 847Q429 826 456 847Q429 838 402 847Z" fill="#e8a92a"/><path d="M402 848Q429 839 456 848L450 854H408Z" fill="#160d06"/>
-        <ellipse cx="429" cy="772" rx="125" ry="84" fill="url(#g-luz)"/>
-        <ellipse cx="429" cy="770" rx="34" ry="30" fill="url(#g-nucleo)"/>
       </svg>
 
     <!-- Logotipos originales, sin filtros ni recortes -->
@@ -133,7 +135,6 @@
       <img class="logo-universidad" src="assets/images/logo-universidad.png" width="1173" height="513" alt="Universidad de Cartagena, fundada en 1827">
       <span class="logos__linea"></span>
       <img class="logo-maestria" src="assets/images/logo-maestria.png" width="1410" height="448" alt="Maestría en Recursos Digitales Aplicados a la Educación">
-      <span class="destello" style="--w:200;--h:12"></span>
     </div>
 
     <div class="institucion pos" style="--x:1267;--y:333">
@@ -148,10 +149,9 @@
       <ul>
         <li class="ficha"><svg><use href="#i-persona"/></svg><span>Francisco<br>Caro Yépes</span></li>
         <li class="ficha"><svg><use href="#i-persona"/></svg><span>Jakeline<br>Medina Polanía</span></li>
-        <li class="ficha"><svg><use href="#i-persona"/></svg><span>Esneider<br>Zapata Arias</span></li>
         <li class="ficha"><svg><use href="#i-persona"/></svg><span>Sandra Socorro<br>Polanía Perlaza</span></li>
+        <li class="ficha"><svg><use href="#i-persona"/></svg><span>Esneider<br>Zapata Arias</span></li>
       </ul>
-      <span class="destello" style="--w:300;--h:16"></span>
     </div>
 
     <div class="grupo grupo--responsables pos" style="--x:1246.5;--y:779.5">
@@ -160,52 +160,94 @@
         <li class="ficha"><svg><use href="#i-persona"/></svg><span><small>Docente tutor:</small><br>Esteban Cerquera</span></li>
         <li class="ficha"><svg><use href="#i-persona"/></svg><span><small>Director de grado:</small><br>Milagro de Jesús Pérez Pérez</span></li>
       </ul>
-      <span class="destello" style="--w:300;--h:16"></span>
     </div>
   </section>
 
   <!-- ===== 2. IDENTIFICACIÓN ===== -->
   <section class="seccion" id="sec-identificacion" role="tabpanel" aria-labelledby="tab-identificacion">
     <svg class="fondo " viewBox="0 0 1671 941" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 838C60 825 130 828 200 842C290 862 380 905 490 905C400 905 330 893 245 874C165 858 80 862 0 906Z" fill="url(#g-cinta)"/><path d="M0 838C60 825 130 828 200 842C290 862 380 905 490 905" fill="none" stroke="#ffeaa0" stroke-width="1.6"/>
-      <path d="M430 941C560 905 650 868 820 868C950 868 1050 897 1200 909C1400 925 1560 890 1671 830V884C1560 925 1400 931 1240 922C1080 910 960 878 850 880C740 884 650 915 580 941Z" fill="url(#g-cinta)"/><path d="M430 941C560 905 650 868 820 868C950 868 1050 897 1200 909C1400 925 1560 890 1671 830" fill="none" stroke="#ffeaa0" stroke-width="1.8"/><ellipse cx="700" cy="884" rx="130" ry="24" fill="url(#g-destello)"/><ellipse cx="1565" cy="880" rx="120" ry="30" fill="url(#g-destello)"/>
+      <path d="M0 838C60 825 130 828 200 842C290 862 380 905 490 905C400 905 330 893 245 874C165 858 80 862 0 906Z" fill="url(#g-cinta)"/><path class="filo" data-metal="c-onda-a2" d="M0 838C60 825 130 828 200 842C290 862 380 905 490 905" fill="none" stroke="#ffeaa0" stroke-width="1.6"/>
+      <path d="M430 941C560 905 650 868 820 868C950 868 1050 897 1200 909C1400 925 1560 890 1671 830V884C1560 925 1400 931 1240 922C1080 910 960 878 850 880C740 884 650 915 580 941Z" fill="url(#g-cinta)"/><path class="filo" data-metal="c-onda-b2" d="M430 941C560 905 650 868 820 868C950 868 1050 897 1200 909C1400 925 1560 890 1671 830" fill="none" stroke="#ffeaa0" stroke-width="1.8"/>
     </svg>
     <div class="paneles">
       <article class="panel">
-        <h2><svg><use href="#i-video"/></svg>PRESENTACIÓN DEL PROYECTO<span class="destello destello--sup" style="--w:260;--h:18"></span><span class="destello" style="--w:260;--h:18"></span></h2>
+        <h2><svg><use href="#i-video"/></svg>PRESENTACIÓN DEL PROYECTO</h2>
         <div class="medio">
           <video id="video" controls playsinline preload="metadata" poster="assets/images/portada-video.webp" aria-label="Video de presentación del proyecto">
             <source src="assets/video/presentacion.mp4" type="video/mp4">
             Este navegador no puede reproducir el video. Ábralo desde assets/video/presentacion.mp4.
           </video>
         </div>
-        <span class="destello" style="--w:340;--h:18"></span>
       </article>
       <article class="panel">
-        <h2><svg><use href="#i-imagen"/></svg>PÓSTER DIGITAL DEL PROYECTO<span class="destello destello--sup" style="--w:260;--h:18"></span><span class="destello" style="--w:260;--h:18"></span></h2>
+        <h2><svg><use href="#i-imagen"/></svg>PÓSTER DIGITAL DEL PROYECTO</h2>
         <button class="medio" id="abrir-poster" type="button" title="Ampliar póster" aria-label="Ampliar póster digital">
           <img src="assets/images/poster-digital.webp" width="1671" height="941" alt="Póster digital del proyecto: problema, pregunta de investigación, población, propuesta pedagógica e impacto esperado">
         </button>
-        <span class="destello" style="--w:340;--h:18"></span>
       </article>
     </div>
   </section>
 
-  <!-- ===== 3, 4 y 5. SECCIONES EN DESARROLLO =====
-       Las tres muestran la misma <template id="en-desarrollo">.
+  <!-- ===== 3. REFERENCIANDO: LIBRO DIGITAL =====
+       Páginas en assets/ebook/paginas/; las que se mueven, en assets/ebook/paginas-animadas.js.
+       El paso de hojas está en assets/js/libro.js -->
+  <section class="seccion" id="sec-referenciando" role="tabpanel" aria-labelledby="tab-referenciando">
+    <div class="escritorio" aria-hidden="true"></div>
+    <div class="lectura">
+      <div class="zona-libro">
+        <div class="atril" id="libro" tabindex="0" role="group" aria-label="Libro digital: Marco de referencia. Use las flechas izquierda y derecha para pasar las páginas.">
+        <div class="tomo">
+          <div class="proyeccion"></div>
+          <div class="tablero tablero--izq"></div>
+          <div class="tablero tablero--der"></div>
+          <div class="lomo"></div>
+          <div class="canto canto--izq"></div>
+          <div class="canto canto--der"></div>
+          <div class="pagina pagina--izq" data-pagina="2"><img src="assets/ebook/paginas/pagina-2.svg" alt="Página 2 del marco de referencia" draggable="false"><a href="https://youtu.be/iYKB--m6EMo?si=7nK_yqzWLjwyAgyO" target="_blank" rel="noopener" title="Abrir Video (requiere internet)" aria-label="Abrir Video en otra pestaña" style="left:14.19%;top:36.97%;width:43.03%"></a></div>
+          <div class="pagina pagina--der" data-pagina="3"><img src="assets/ebook/paginas/pagina-3.svg" alt="Página 3 del marco de referencia" draggable="false"><a href="https://youtu.be/1UGrq6Hzjs4" target="_blank" rel="noopener" title="Abrir Video Pitch (requiere internet)" aria-label="Abrir Video Pitch en otra pestaña" style="left:19.25%;top:39.47%;width:23.24%"></a></div>
+          <div class="pagina pagina--izq" data-pagina="4"><img src="assets/ebook/paginas/pagina-4.svg" alt="Página 4 del marco de referencia" draggable="false"></div>
+          <div class="pagina pagina--der" data-pagina="5"><img src="assets/ebook/paginas/pagina-5.svg" alt="Página 5 del marco de referencia" draggable="false"><a href="https://francaye2.github.io/mas-alla-de-leer/" target="_blank" rel="noopener" title="Abrir Podcast (requiere internet)" aria-label="Abrir Podcast en otra pestaña" style="left:16.29%;top:66.04%;width:33.73%"></a></div>
+          <div class="portada-libro"><img src="assets/ebook/paginas/pagina-1.webp" alt="Portada: Marco de referencia" draggable="false"></div>
+        </div>
+        <canvas class="hoja" aria-hidden="true"></canvas>
+        <div class="lupa" aria-hidden="true"><canvas class="lupa__sombra"></canvas><div class="lupa__cristal"><canvas></canvas><canvas></canvas></div><img class="lupa__aro" src="assets/images/lupa.png" width="1536" height="1024" alt="" draggable="false"></div>
+        </div>
+      </div>
+      <div class="lateral">
+      <dl class="ficha-libro">
+        <div><dt>Descripción:</dt><dd>Marco de referencia que fundamenta una propuesta educativa basada en literatura infantil, secuencias didácticas y recursos digitales para fortalecer la comprensión lectora.</dd></div>
+        <div><dt>Autores:</dt><dd class="autores">Francisco Caro Yépes<br>Jakeline Medina Polanía<br>Sandra Socorro Polanía Perlaza<br>Esneider Zapata Arias</dd></div>
+        <div><dt>Institución:</dt><dd>Universidad de Cartagena</dd></div>
+        <div><dt>Formato:</dt><dd>Libro digital</dd></div>
+      </dl>
+      <div class="mandos">
+        <button type="button" id="libro-atras" aria-label="Página anterior"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button>
+        <p id="libro-estado" aria-live="polite">Portada</p>
+        <button type="button" id="libro-adelante" aria-label="Página siguiente"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button>
+        <i></i>
+        <div class="mandos__herramientas">
+          <button type="button" id="libro-lupa" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15L21 21"/></svg>Lupa</button>
+          <button type="button" id="libro-documento"><svg viewBox="0 0 24 24"><path d="M13 3H6A1.5 1.5 0 0 0 4.5 4.5V19.5A1.5 1.5 0 0 0 6 21H17A1.5 1.5 0 0 0 18.5 19.5V13M8 12H13M8 16H14.5M16 3H21V8M21 3L14 10"/></svg>Abrir documento</button>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4 y 5. SECCIONES EN DESARROLLO =====
+       Las dos muestran la misma <template id="en-desarrollo">.
        Cuando una esté lista, escriba su contenido dentro de su <section>:
        al dejar de estar vacía, la plantilla ya no se aplica en ella. -->
-  <section class="seccion" id="sec-referenciando" role="tabpanel" aria-labelledby="tab-referenciando"></section>
   <section class="seccion" id="sec-disenando"     role="tabpanel" aria-labelledby="tab-disenando"></section>
   <section class="seccion" id="sec-creditos"      role="tabpanel" aria-labelledby="tab-creditos"></section>
 </main>
 
-<!-- Fondo de las secciones interiores (también lo usa el futuro eBook) -->
+<!-- Fondo de las secciones interiores -->
 <template id="fondo-interior">
     <svg class="fondo " viewBox="0 0 1671 941" preserveAspectRatio="none" aria-hidden="true">
       <path d="M1652 84C1600 235 1450 325 1205 430V84Z" fill="url(#g-p0)"/><path d="M1671 188C1500 340 1398 540 1394 715L1671 640Z" fill="url(#g-p1)"/><path d="M1671 610C1610 780 1500 872 1330 872C1240 870 1180 858 1100 835L1240 912L1671 884Z" fill="url(#g-p2)"/><path d="M165 160C100 250 40 340 0 440V130Z" fill="url(#g-p3)"/><path d="M75 508C220 560 350 690 428 830L300 800L0 640V500Z" fill="url(#g-p4)"/><path d="M0 655C200 690 340 780 432 893L300 890L0 860Z" fill="url(#g-p5)"/>
-      <path d="M0 838C60 825 130 828 200 842C290 862 380 905 490 905C400 905 330 893 245 874C165 858 80 862 0 906Z" fill="url(#g-cinta)"/><path d="M0 838C60 825 130 828 200 842C290 862 380 905 490 905" fill="none" stroke="#ffeaa0" stroke-width="1.6"/>
-      <path d="M430 941C560 905 650 868 820 868C950 868 1050 897 1200 909C1400 925 1560 890 1671 830V884C1560 925 1400 931 1240 922C1080 910 960 878 850 880C740 884 650 915 580 941Z" fill="url(#g-cinta)"/><path d="M430 941C560 905 650 868 820 868C950 868 1050 897 1200 909C1400 925 1560 890 1671 830" fill="none" stroke="#ffeaa0" stroke-width="1.8"/><ellipse cx="700" cy="884" rx="130" ry="24" fill="url(#g-destello)"/><ellipse cx="1565" cy="880" rx="120" ry="30" fill="url(#g-destello)"/>
+      <path d="M0 838C60 825 130 828 200 842C290 862 380 905 490 905C400 905 330 893 245 874C165 858 80 862 0 906Z" fill="url(#g-cinta)"/><path class="filo" data-metal="c-onda-a2" d="M0 838C60 825 130 828 200 842C290 862 380 905 490 905" fill="none" stroke="#ffeaa0" stroke-width="1.6"/>
+      <path d="M430 941C560 905 650 868 820 868C950 868 1050 897 1200 909C1400 925 1560 890 1671 830V884C1560 925 1400 931 1240 922C1080 910 960 878 850 880C740 884 650 915 580 941Z" fill="url(#g-cinta)"/><path class="filo" data-metal="c-onda-b2" d="M430 941C560 905 650 868 820 868C950 868 1050 897 1200 909C1400 925 1560 890 1671 830" fill="none" stroke="#ffeaa0" stroke-width="1.8"/>
     </svg>
 </template>
 
@@ -213,22 +255,20 @@
   <div class="desarrollo pos" style="--x:835;--y:440">
       <svg viewBox="390 130 890 450" aria-hidden="true">
         <circle cx="835" cy="418" r="270" fill="url(#g-halo)"/><circle cx="835" cy="418" r="270" fill="none" stroke="url(#g-aro)" stroke-width="4"/>
-        <ellipse cx="835" cy="148" rx="95" ry="11" fill="url(#g-destello)"/><ellipse cx="835" cy="264" rx="150" ry="12" fill="url(#g-destello)" opacity=".7"/>
-        <ellipse cx="835" cy="532" rx="360" ry="11" fill="url(#g-destello-ancho)"/>
+        <path class="filo" d="M574.2 487.9A270 270 0 1 1 1095.8 487.9" fill="none" stroke-width="4"/>
+        <ellipse cx="835" cy="532" rx="360" ry="11" fill="url(#g-destello-ancho)" opacity=".5"/>
         <rect x="613" y="541" width="445" height="36" rx="8" fill="url(#g-reflejo2)"/>
-        <rect x="654" y="264" width="364" height="246" rx="20" fill="url(#g-metal)"/><rect x="654.8" y="264.8" width="362.4" height="244" rx="19" fill="none" stroke="#fff0ac" stroke-width="1.4" stroke-opacity=".8"/>
+        <rect x="654" y="264" width="364" height="246" rx="20" fill="url(#g-metal)"/><path class="filo" d="M654.8 496V283.8Q654.8 264.8 673.8 264.8H998.2Q1017.2 264.8 1017.2 283.8V496" fill="none" stroke="#fff0ac" stroke-width="1.4" stroke-opacity=".8"/>
         <rect x="667" y="278" width="338" height="224" rx="7" fill="url(#g-pantalla)"/><circle cx="836" cy="271.5" r="3.6" fill="#0a1526"/>
         <svg x="757" y="309" width="158" height="110" viewBox="0 0 48 38" preserveAspectRatio="none" color="#f1e6d8"><use href="#i-libro" width="48" height="38"/></svg>
         <rect x="704" y="439" width="264" height="23" rx="11.5" fill="#2b3a55"/><rect x="704" y="439" width="181" height="23" rx="11.5" fill="url(#g-barra)"/>
         <path d="M618 520H1053Q1046 535 1026 535H645Q625 535 618 520Z" fill="#04101f"/>
-        <path d="M613 501Q613 497 617 497H1054Q1058 497 1058 501C1058 514 1050 524 1036 524H635C621 524 613 514 613 501Z" fill="url(#g-metal)"/><path d="M614 498H1057" stroke="#fff3b8" stroke-width="1.6"/>
+        <path d="M613 501Q613 497 617 497H1054Q1058 497 1058 501C1058 514 1050 524 1036 524H635C621 524 613 514 613 501Z" fill="url(#g-metal)"/><path class="filo" d="M614 498H1057" stroke="#fff3b8" stroke-width="1.6"/>
         <path d="M797 505H874L869 510.5Q868 511.5 866 511.5H806Q804 511.5 803 510.5Z" fill="#07182c"/>
       </svg>
       <p class="placa">
         <svg class="placa__icono" viewBox="-44 -42 88 84" aria-hidden="true"><g fill="url(#g-herramienta)"><g transform="rotate(-45)"><path d="M-7 -50H7L8 -33L4 -28H-4L-8 -33Z"/><rect x="-2.8" y="-30" width="5.6" height="34"/><path d="M-7 12Q-7 6 0 6T7 12V42A7 7 0 0 1 -7 42Z"/></g><g transform="rotate(45)"><path d="M-6 -50V-37L0 -32L6 -37V-50A18 18 0 0 1 7 -17V42A7 7 0 0 1 -7 42V-17A18 18 0 0 1 -6 -50Z" stroke="#03152a" stroke-width="1.5"/></g></g><g fill="#03152a"><circle cx="-29.7" cy="29.7" r="2.6"/><circle cx="29.7" cy="29.7" r="2.6"/></g></svg>
-        <i></i><span>En desarrollo</span>
-        <span class="destello destello--sup" style="--w:300;--h:16"></span>
-        <span class="destello" style="--w:420;--h:26"></span>
+        <i></i><span>Por desarrollar</span>
       </p>
   </div>
 </template>
@@ -239,6 +279,27 @@
   <img src="assets/images/poster-digital.webp" width="1671" height="941" alt="Póster digital ampliado">
 </dialog>
 
+<script src="assets/js/animacion-inicio.js"></script>
+<!-- Página del libro ampliada -->
+<dialog class="lector" id="lector" aria-label="Lectura ampliada">
+  <div class="lector__barra">
+    <button type="button" id="lector-atras" aria-label="Página anterior"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button>
+    <p id="lector-estado" aria-live="polite"></p>
+    <button type="button" id="lector-adelante" aria-label="Página siguiente"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button>
+    <div class="zoom" role="group" aria-label="Zoom del documento">
+      <button type="button" id="zoom-menos" aria-label="Disminuir zoom"><svg viewBox="0 0 24 24"><path d="M5 12H19"/></svg></button>
+      <input type="range" id="zoom" min="40" max="200" step="5" value="65" aria-label="Zoom">
+      <button type="button" id="zoom-mas" aria-label="Aumentar zoom"><svg viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></svg></button>
+      <output id="zoom-valor" for="zoom">65 %</output>
+    </div>
+    <button class="oro" type="button" id="lector-cerrar">Cerrar</button>
+  </div>
+  <div class="lector__hoja" id="lector-hoja" tabindex="0"></div>
+</dialog>
+
+<script src="assets/ebook/paginas-animadas.js"></script>
+<script src="assets/js/libro.js"></script>
+<script src="assets/js/luces.js"></script>
 <script src="assets/js/portafolio.js"></script>
 </body>
 </html>

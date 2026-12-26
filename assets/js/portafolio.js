@@ -1,15 +1,5 @@
 "use strict";
 
-/* ==========================================================
-   CONFIGURACIÓN DEL EBOOK (pestaña Referenciando)
-   Copie el libro en assets/ebook/ y escriba aquí su ruta.
-   Admite PDF o un libro interactivo en HTML. Ejemplos:
-     archivo: "assets/ebook/libro.pdf"
-     archivo: "assets/ebook/index.html"
-   Vacío ("") = se muestra la pantalla "En desarrollo".
-   ========================================================== */
-const EBOOK = { archivo: "" };
-
 const pestanas  = [...document.querySelectorAll(".pestana")];
 const secciones = [...document.querySelectorAll(".seccion")];
 const indicador = document.querySelector(".indicador");
@@ -17,14 +7,6 @@ const video     = document.getElementById("video");
 const copia     = id => document.getElementById(id).content.cloneNode(true);
 
 /* ---------- Secciones pendientes: una sola plantilla ---------- */
-if (EBOOK.archivo) {
-  const marco = document.createElement("iframe");
-  marco.className = "ebook";
-  marco.title = "eBook del trabajo de grado";
-  marco.src = EBOOK.archivo;
-  marco.allowFullscreen = true;
-  document.getElementById("sec-referenciando").append(copia("fondo-interior"), marco);
-}
 secciones.filter(s => !s.children.length).forEach(s => {
   s.append(copia("fondo-interior"), copia("en-desarrollo"));
   s.dataset.pendiente = "";
@@ -52,6 +34,9 @@ function mostrar(nombre) {
     s.inert = s !== nueva;
   });
   if (nueva.id !== "sec-identificacion") video.pause();   // no deja sonando el video
+  if (nueva.id === "sec-inicio") AnimacionInicio.entrar();   // el libro se abre en cada visita
+  else AnimacionInicio.salir();
+  Luces.pestana(nueva);
   moverIndicador();
 }
 

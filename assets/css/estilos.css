@@ -1,9 +1,9 @@
 /* ==========================================================
    PORTAFOLIO ACADÉMICO · Premium Academic Dark Edition
    1. Tipografías y variables   5. Identificación
-   2. Base                      6. En desarrollo (3 pestañas) y eBook
+   2. Base                      6. En desarrollo y 6b. Libro digital
    3. Navegación                7. Pantallas verticales
-   4. Inicio                    8. Movimiento reducido
+   4. Inicio, libro y luces     8. Movimiento reducido
 
    CÓMO FUNCIONAN LAS MEDIDAS
    El diseño base mide 1671 × 941. --u equivale a 1 px de ese diseño,
@@ -80,14 +80,6 @@ body.misma-pantalla .seccion { transition: none; }
   color: var(--tinta); background: var(--metal);
   box-shadow: inset 0 1px 0 #fff3b4, inset 0 -1px 0 #a86f14, 0 calc(4 * var(--u)) calc(14 * var(--u)) rgb(0 0 0 / .5);
 }
-/* Punto de luz sobre los bordes dorados */
-.destello {
-  position: absolute; left: 50%; bottom: 0; pointer-events: none;
-  width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u));
-  transform: translate(-50%, 50%);
-  background: radial-gradient(closest-side, #fffef2 0 6%, #ffe88f 18%, rgb(255 190 56 / .72) 34%, rgb(230 140 16 / .22) 64%, transparent);
-}
-.destello--sup { bottom: auto; top: 0; transform: translate(-50%, -50%); }
 
 /* ---------- 3. NAVEGACIÓN ---------- */
 .barra {
@@ -190,15 +182,88 @@ body.misma-pantalla .seccion { transition: none; }
 .grupo--responsables ul { height: calc(142 * var(--u)); grid-template-columns: 326fr 396fr; gap: calc(40 * var(--u)); padding: calc(39 * var(--u)) calc(18 * var(--u)) calc(26 * var(--u)); }
 .ficha {
   position: relative; display: grid; place-items: center; text-align: center;
-  border-radius: calc(27 * var(--u)); --fondo: linear-gradient(#032a4d, #011428 60%, #010f20);
-  box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u)) rgb(0 0 0 / .4);
+  border-radius: calc(27 * var(--u)); --fondo: linear-gradient(168deg, #0b4273, #04294b 34%, #021a33 68%, #03213f);
+  --borde-oro: linear-gradient(118deg, #ffe9a0, #c08a2e 20%, #7d551c 44%, #e2ab38 70%, #ffe79a);
+  box-shadow: 0 calc(2 * var(--u)) calc(3 * var(--u)) rgb(0 0 0 / .5), 0 calc(9 * var(--u)) calc(18 * var(--u)) rgb(0 0 0 / .45);
   font: 650 calc(28.5 * var(--u))/calc(29.5 * var(--u)) var(--serif); white-space: nowrap;
 }
-.ficha svg { position: absolute; left: calc(25 * var(--u)); width: calc(38 * var(--u)); height: calc(40 * var(--u)); color: #f3c551; }
+/* Superficie de la tarjeta: trama grabada, filete dorado interior y relieve de luz y sombra */
+.ficha::before {
+  content: ""; position: absolute; z-index: -1; inset: calc(4 * var(--u)); border-radius: calc(22 * var(--u));
+  border: max(1px, calc(1 * var(--u))) solid rgb(243 197 81 / .3);
+  background:
+    radial-gradient(75% 90% at 50% 0, rgb(120 185 245 / .2), transparent 75%),
+    linear-gradient(90deg, transparent 22%, rgb(2 26 51 / .72) 42% 74%, transparent 96%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke-width='.7'%3E%3Cpath d='M0 10L10 0L20 10L10 20Z' stroke='%237fb2e6' stroke-opacity='.17'/%3E%3Cpath d='M0 11L10 1L20 11' stroke='%23000814' stroke-opacity='.45'/%3E%3C/g%3E%3Cg fill='%23f3c551' fill-opacity='.3'%3E%3Ccircle cx='10' cy='0' r='.9'/%3E%3Ccircle cx='10' cy='20' r='.9'/%3E%3Ccircle cx='0' cy='10' r='.9'/%3E%3Ccircle cx='20' cy='10' r='.9'/%3E%3C/g%3E%3C/svg%3E") center / calc(15 * var(--u)) calc(15 * var(--u));
+  box-shadow: inset 0 calc(1.5 * var(--u)) calc(1 * var(--u)) rgb(190 225 255 / .2), inset 0 calc(-9 * var(--u)) calc(14 * var(--u)) rgb(0 6 16 / .5);
+}
+.ficha > span { text-shadow: 0 calc(1.5 * var(--u)) calc(2 * var(--u)) rgb(0 5 14 / .8); }
+/* Retrato en un medallón dorado */
+.ficha svg {
+  position: absolute; left: calc(15 * var(--u)); width: calc(52 * var(--u)); height: calc(52 * var(--u)); padding: calc(8.5 * var(--u));
+  color: #f6cd5c; border: calc(2 * var(--u)) solid transparent; border-radius: 50%;
+  background: radial-gradient(circle at 50% 25%, #0f4b80, #021a33 75%) padding-box, linear-gradient(135deg, #ffe89a, #a9752a 45%, #ffdf86) border-box;
+  box-shadow: 0 calc(2 * var(--u)) calc(5 * var(--u)) rgb(0 0 0 / .55);
+}
 .ficha small { font: 500 calc(22.5 * var(--u))/1 var(--texto); font-stretch: 80%; }
-.grupo--responsables .ficha { grid-template-columns: auto 1fr; padding: 0 calc(12 * var(--u)) 0 calc(24 * var(--u)); font-size: calc(25.6 * var(--u)); line-height: calc(28 * var(--u)); }
-.grupo--responsables .ficha svg { position: static; width: calc(37 * var(--u)); height: calc(39 * var(--u)); }
-.grupo--responsables .ficha + .ficha::before { content: ""; position: absolute; left: calc(-21 * var(--u)); width: calc(2 * var(--u)); height: calc(64 * var(--u)); background: linear-gradient(#ffe48c, #c98d22); }
+.grupo--responsables .ficha { grid-template-columns: auto 1fr; padding: 0 calc(12 * var(--u)) 0 calc(13 * var(--u)); font-size: calc(25.6 * var(--u)); line-height: calc(28 * var(--u)); }
+.grupo--responsables .ficha svg { position: static; width: calc(48 * var(--u)); height: calc(48 * var(--u)); }
+.grupo--responsables ul { position: relative; }
+.grupo--responsables ul::before {       /* separador entre las dos tarjetas */
+  content: ""; position: absolute; left: calc(37 * var(--u) + (100% - 76 * var(--u)) * 326 / 722); top: calc(39 * var(--u) + (100% - 65 * var(--u)) / 2);
+  width: calc(2 * var(--u)); height: calc(64 * var(--u)); transform: translateY(-50%); background: linear-gradient(#ffe48c, #c98d22);
+}
+
+/* ---------- 4b. ANIMACIÓN DE INICIO ----------
+   Clases en <html>, puestas por animacion-inicio.js:
+   .libro-cerrado  → solo se ve el libro (cerrado o abriéndose)
+   .libro-luz      → libro abierto: luz, líneas e iconos
+   sin clases      → estado final permanente
+   --i es el turno de cada icono; cambie --paso para separarlos más o menos. */
+.ilustracion { --paso: .2s; --suave: cubic-bezier(.22, .8, .28, 1); }
+.libro-cerrado .luz, .libro-cerrado .resplandor,
+.libro-cerrado .conexion, .libro-cerrado .nodo, .libro-cerrado .recurso { visibility: hidden; }
+
+.libro-luz .luz { animation: aparecer 1.1s ease-out both; }
+.libro-luz .conexion { stroke-dasharray: 1 1; animation: trazar .9s cubic-bezier(.3, .7, .4, 1) calc(.42s + var(--i) * var(--paso)) both; }
+.libro-luz .recurso { animation: emerger 1.25s var(--suave) calc(.5s + var(--i) * var(--paso)) both; }
+.libro-luz .nodo { animation: aparecer .4s ease-out calc(1.35s + var(--i) * var(--paso)) both; }
+.libro-luz .resplandor { animation: aparecer 1s ease-out 2.1s both; }
+@keyframes aparecer { from { opacity: 0; } }
+@keyframes trazar { from { stroke-dashoffset: -1; } to { stroke-dashoffset: 0; } }   /* del libro hacia el icono */
+@keyframes emerger {
+  0%   { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.12); }
+  30%  { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Dorso de las tarjetas de autores y responsables: solo se ve la primera vez */
+:is(.tarjetas-dorso, .al-dorso) .ficha > *, .ficha.al-dorso > * { visibility: hidden; }
+.tarjetas-dorso .ficha::after, .ficha.al-dorso::after {
+  content: ""; position: absolute; inset: calc(4 * var(--u)); border-radius: calc(22 * var(--u));
+  border: max(1px, calc(1.6 * var(--u))) solid rgb(243 197 81 / .6);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 80'%3E%3Cdefs%3E%3ClinearGradient id='o'%3E%3Cstop offset='0' stop-color='%23f3c551'/%3E%3Cstop offset='1' stop-color='%23f3c551' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='m' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe48c'/%3E%3Cstop offset='.45' stop-color='%23b9812a'/%3E%3Cstop offset='1' stop-color='%23ffe08a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(120 40)'%3E%3Ccircle r='36' fill='%2302182f'/%3E%3Ccircle r='36' fill='none' stroke='url(%23m)' stroke-width='2.6'/%3E%3Ccircle r='31' fill='none' stroke='%23e2ab38' stroke-opacity='.55' stroke-width='.9' stroke-dasharray='1.6 2.4'/%3E%3Cg transform='scale(.86) translate(-24 -18.5)' fill='none' stroke='%23f6cf62' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M24 8C19 3 12 2 6 3V27C12 26 19 27 24 32C29 27 36 26 42 27V3C36 2 29 3 24 8ZV32M6 7.5H2.5V31.5C10 30 18 30 22 33.6Q24 35.5 26 33.6C30 30 38 30 45.5 31.5V7.5H42'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(18 0) scale(.94 1)'%3E%3Cpath d='M152 40L272 39.2V40.8ZM150 40' fill='url(%23o)'/%3E%3Cpath d='M150 34L156 40L150 46L144 40Z' fill='%23f3c551'/%3E%3Cpath d='M164 40Q178 31 196 40Q178 49 164 40ZM170 40Q179 35.5 190 40Q179 44.5 170 40Z' fill='%23e2ab38' fill-opacity='.9' fill-rule='evenodd'/%3E%3Cpath d='M206 36.5L209.5 40L206 43.5L202.5 40Z' fill='%23f3c551'/%3E%3C/g%3E%3Cg transform='translate(222 0) scale(-.94 1)'%3E%3Cpath d='M152 40L272 39.2V40.8ZM150 40' fill='url(%23o)'/%3E%3Cpath d='M150 34L156 40L150 46L144 40Z' fill='%23f3c551'/%3E%3Cpath d='M164 40Q178 31 196 40Q178 49 164 40ZM170 40Q179 35.5 190 40Q179 44.5 170 40Z' fill='%23e2ab38' fill-opacity='.9' fill-rule='evenodd'/%3E%3Cpath d='M206 36.5L209.5 40L206 43.5L202.5 40Z' fill='%23f3c551'/%3E%3C/g%3E%3C/svg%3E") center / auto 88% no-repeat,
+    radial-gradient(55% 130% at 50% 50%, rgb(24 96 158 / .75), transparent),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke-width='.7'%3E%3Cpath d='M0 10L10 0L20 10L10 20Z' stroke='%237fb2e6' stroke-opacity='.17'/%3E%3Cpath d='M0 11L10 1L20 11' stroke='%23000814' stroke-opacity='.45'/%3E%3C/g%3E%3Cg fill='%23f3c551' fill-opacity='.3'%3E%3Ccircle cx='10' cy='0' r='.9'/%3E%3Ccircle cx='10' cy='20' r='.9'/%3E%3Ccircle cx='0' cy='10' r='.9'/%3E%3Ccircle cx='20' cy='10' r='.9'/%3E%3C/g%3E%3C/svg%3E") center / calc(15 * var(--u)) calc(15 * var(--u)),
+    linear-gradient(160deg, #0a3d6b, #021a33 70%, #052a4d);
+  box-shadow: inset 0 0 0 calc(3 * var(--u)) #021a33, inset 0 0 0 calc(4 * var(--u)) rgb(243 197 81 / .28), inset 0 calc(-8 * var(--u)) calc(16 * var(--u)) rgb(0 6 16 / .5);
+}
+
+/* La luz del libro respira muy despacio */
+.luz-viva { animation: respirar 8s ease-in-out 4s infinite; }
+#sec-inicio:not(.activa) .luz-viva { animation-play-state: paused; }
+@keyframes respirar { 50% { opacity: .72; } }
+
+/* ---------- 4c. LUCES EN MOVIMIENTO (las cinco pestañas) ----------
+   assets/js/luces.js crea cada reflejo cuando le toca y lo retira al terminar:
+   no hay ningún punto de luz fijo. Aquí solo va su colocación. */
+.luces { pointer-events: none; overflow: visible; will-change: transform; }
+.luces--borde { position: absolute !important; margin: 0 !important; }
+luz-lustre { position: absolute; z-index: -1; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+luz-franja { position: absolute; top: -20%; bottom: -20%; left: 0; width: 38%; background: linear-gradient(90deg, transparent, var(--luz-borde) 32%, var(--luz-centro) 52%, var(--luz-borde) 68%, transparent); }
+.etiqueta, .ficha, .grupo h2, .panel, .panel h2, .ficha-libro, .mandos, .placa { isolation: isolate; }   /* el reflejo pasa por detrás del texto */
+.etiqueta { overflow: hidden; }
 
 /* ---------- 5. IDENTIFICACIÓN ---------- */
 #sec-identificacion { --u: min(100vw / 1671, 100vh / 735); --u: min(100vw / 1671, 100dvh / 735); }
@@ -233,7 +298,7 @@ body.misma-pantalla .seccion { transition: none; }
 .visor img { width: min(100vw, 100vh * 1671 / 941); width: min(100vw, 100dvh * 1671 / 941); height: auto; cursor: zoom-out; }
 .visor button { position: absolute; z-index: 1; top: 12px; right: 12px; padding: .6em 1.2em; border-radius: 99px; font: 800 1.1rem/1 var(--rotulo); }
 
-/* ---------- 6. EN DESARROLLO Y EBOOK ---------- */
+/* ---------- 6. EN DESARROLLO ---------- */
 .desarrollo { width: calc(890 * var(--u)); height: calc(620 * var(--u)); }
 .desarrollo > svg { width: 100%; height: calc(450 * var(--u)); }
 .placa {
@@ -246,13 +311,212 @@ body.misma-pantalla .seccion { transition: none; }
   box-shadow: 0 calc(14 * var(--u)) calc(50 * var(--u)) rgb(226 150 30 / .16);
   font: 700 calc(81.5 * var(--u))/1 var(--serif); white-space: nowrap;
 }
-.placa__icono { width: calc(92 * var(--u)); height: calc(88 * var(--u)); margin-left: calc(86 * var(--u)); }
-.placa i { width: calc(2 * var(--u)); height: calc(72 * var(--u)); margin: 0 calc(56 * var(--u)) 0 calc(54 * var(--u)); background: linear-gradient(#ffe48c, #c98d22); }
-.placa > span:not(.destello) { position: relative; top: calc(-3 * var(--u)); text-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgb(0 0 0 / .7); }
+.placa__icono { width: calc(92 * var(--u)); height: calc(88 * var(--u)); margin-left: calc(66 * var(--u)); }
+.placa i { width: calc(2 * var(--u)); height: calc(72 * var(--u)); margin: 0 calc(42 * var(--u)) 0 calc(42 * var(--u)); background: linear-gradient(#ffe48c, #c98d22); }
+.placa > span { position: relative; top: calc(-3 * var(--u)); text-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgb(0 0 0 / .7); }
 
-.ebook {                                /* visor del futuro libro digital */
-  position: absolute; inset: calc(var(--alto-nav) + 3%) 4% 5%; width: 92%; height: calc(92% - var(--alto-nav));
-  border: 2px solid var(--dorado); border-radius: 14px; background: #fff;
+/* ---------- 6b. REFERENCIANDO: LIBRO DIGITAL ----------
+   --w es el ancho de una página; todo el libro se mide a partir de ella. */
+.escritorio {
+  position: absolute; inset: calc(var(--alto-nav) * .45) 0 0; overflow: hidden; background: #6b3d20;
+  --iw: calc((100vh - var(--alto-nav) * .45) * 1672 / 941);
+  --corrido: calc(var(--iw) * .2);        /* corre la foto a la derecha para dar espacio al libro */
+}
+@supports (height: 100dvh) { .escritorio { --iw: calc((100dvh - var(--alto-nav) * .45) * 1672 / 941); } }
+.escritorio::before, .escritorio::after {   /* la foto y, a su izquierda, la madera reflejada */
+  content: ""; position: absolute; top: 0; bottom: 0; right: calc(-1 * var(--corrido)); width: calc(var(--iw) + 1px);
+  background: url("../images/escritorio.webp") center / 100% 100% no-repeat;
+}
+.escritorio::before { right: calc(var(--iw) - var(--corrido)); transform: scaleX(-1); }
+#sec-referenciando::before {                /* luz cálida al centro, azul noche en los bordes */
+  content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none;
+  background: linear-gradient(rgb(1 13 29 / .62) 9%, transparent 24%), radial-gradient(75% 85% at 36% 54%, transparent 45%, rgb(1 13 29 / .5));
+}
+/* La cinta dorada de la barra se acorta para no tapar la página */
+.cinta-sup { transform-origin: 0 80px; transition: transform .35s; }
+.barra:has(#tab-referenciando[aria-selected="true"]) .cinta-sup { transform: scale(1, .3); }
+
+.lectura {
+  position: absolute; z-index: 2; inset: var(--alto-nav) 0 0;
+  display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) calc(338 * var(--u)); gap: calc(14 * var(--u));
+  padding: 0 calc(16 * var(--u)) 0 calc(12 * var(--u));
+}
+.zona-libro { container-type: size; min-width: 0; min-height: 0; display: grid; place-items: center; padding-top: calc(8 * var(--u)); }
+.atril {
+  /* La página más grande que cabe a lo ancho y a lo alto */
+  --w: min((100cqw - 10 * var(--u)) / 2.06, (100cqh - 26 * var(--u)) * 612 / 792 / 1.03);
+  --h: calc(var(--w) * 792 / 612); --mv: calc(var(--h) * .0125); --mh: calc(var(--w) * .025);
+  position: relative; width: calc(var(--w) * 2); height: var(--h);
+  outline: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: pan-y;
+}
+.atril:focus-visible { outline: 2px solid #ffe48c; outline-offset: calc(9 * var(--u)); border-radius: 6px; }
+.tomo { position: absolute; inset: 0; }   /* fijo: cerrado ocupa la mitad derecha y nunca se desplaza */
+
+/* Sombra del libro sobre la madera */
+.proyeccion {
+  position: absolute; top: -.8%; bottom: -1.2%; right: -1.1%; left: calc(50% - var(--abierto, 0) * 51%);
+  border-radius: calc(var(--w) * .012);
+  box-shadow: 0 0 calc(var(--w) * .02) calc(var(--w) * .006) rgb(18 7 2 / .8), calc(var(--w) * .02) calc(var(--w) * .035) calc(var(--w) * .07) rgb(18 7 2 / .7), calc(var(--w) * .035) calc(var(--w) * .07) calc(var(--w) * .16) rgb(18 7 2 / .5);
+}
+/* Tapas: asoman alrededor de las hojas */
+.tablero {
+  position: absolute; top: calc(-1 * var(--mv)); bottom: calc(-1 * var(--mv)); width: calc(50% + var(--mh));   /* --mv, --mh: lo que asoma la tapa */
+  background: linear-gradient(135deg, #17427c, #0b2757 45%, #061a3c);
+  box-shadow: inset 0 0 0 max(1px, calc(var(--w) * .0025)) #d9a63f;
+}
+.tablero--izq { right: 50%; border-radius: calc(var(--w) * .012) 0 0 calc(var(--w) * .012); opacity: var(--tapa-izq, 0); }
+/* Las hojas y la contratapa asoman un poco bajo la portada: medidas constantes */
+.tablero--der { left: 50%; width: calc(50% + var(--mh) + var(--w) * .012); border-radius: 0 calc(var(--w) * .012) calc(var(--w) * .012) 0; }
+/* Lomo: redondeado con el libro cerrado, plano entre las tapas al abrirlo */
+.lomo {
+  position: absolute; top: calc(-1 * var(--mv)); bottom: calc(-1 * var(--mv)); left: calc(50% - var(--w) * .022); width: calc(var(--w) * .044);
+  border-radius: calc(var(--w) * .02) 0 0 calc(var(--w) * .02);
+  background:
+    linear-gradient(transparent 7%, #e2ab38 7% 7.6%, transparent 7.6% 9%, #e2ab38 9% 9.3%, transparent 9.3% 90.7%, #e2ab38 90.7% 91%, transparent 91% 92.4%, #e2ab38 92.4% 93%, transparent 93%),
+    linear-gradient(90deg, #04112a, #1b4a88 45%, #0a2450 80%, #04112a);
+}
+/* Canto: el grosor del conjunto de hojas */
+.canto {
+  will-change: transform;                /* capa propia: no varía cuando aparece la hoja en movimiento */
+  position: absolute; top: .1%; bottom: -.75%; width: 50%;
+  --capa: max(1px, calc(var(--w) * .0026));
+  background: repeating-linear-gradient(90deg, #f7f1e3 0 var(--capa), #b8a888 var(--capa) calc(var(--capa) * 1.7));
+  box-shadow: 0 1px 3px rgb(0 0 0 / .55);
+}
+.canto::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: max(4px, 1.1%);
+  background: repeating-linear-gradient(#f7f1e3 0 1px, #b8a888 1px 1.7px);
+}
+.canto--der { left: 50%; width: calc(50% + var(--w) * .0315); }
+.canto--izq { right: 50%; width: calc(50% + var(--w) * .019); opacity: var(--tapa-izq, 0); }
+.tablero--izq:has(canvas) ~ .canto--izq { display: none; }     /* ya viene dibujado en la tapa */
+
+.pagina { position: absolute; top: 0; width: 50%; height: 100%; background: #fff; visibility: hidden; cursor: pointer; }
+.pagina.visible { visibility: visible; }
+.pagina img, .portada-libro img { width: 100%; height: 100%; user-select: none; }
+.pagina--izq { left: 0; } .pagina--der { left: 50%; }
+.pagina::after {      /* curva suave hacia el lomo */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+}
+.pagina--izq::after { background: linear-gradient(270deg, rgb(30 20 8 / .5), rgb(30 20 8 / .2) 1.6%, rgb(30 20 8 / .08) 4.5%, transparent 10%); }
+.pagina--der::after { background: linear-gradient(90deg, rgb(30 20 8 / .5), rgb(30 20 8 / .2) 1.6%, rgb(30 20 8 / .08) 4.5%, transparent 10%); }
+.pagina a { position: absolute; z-index: 1; height: 2.3%; border-radius: 3px; }
+.pagina a:hover { background: rgb(226 171 56 / .28); }
+.pagina a:focus-visible { outline-color: #1657a8; }
+
+.portada-libro {
+  position: absolute; left: 50%; top: calc(-1 * var(--mv)); width: calc(50% + var(--mh)); height: calc(100% + 2 * var(--mv)); visibility: hidden; cursor: pointer;
+  border-radius: 0 calc(var(--w) * .012) calc(var(--w) * .012) 0; overflow: hidden;
+}
+.portada-libro.visible { visibility: visible; }
+.portada-libro canvas, .pagina canvas, .tablero--izq canvas { position: absolute; inset: 0; width: 100%; height: 100%; }   /* misma imagen que la hoja en movimiento */
+.tomo.exacto canvas, .tomo.exacto ~ canvas, .tomo.exacto ~ .lupa .lupa__cristal canvas { image-rendering: pixelated; }
+
+/* Hoja en movimiento: la dibuja libro.js en un lienzo que sobresale del libro */
+.hoja { position: absolute; left: -6%; top: -12%; width: 112%; height: 124%; pointer-events: none; visibility: hidden; }
+
+/* Lupa: cristal ampliado debajo y la imagen original del aro y el mango encima.
+   No recibe clics, y pasa por debajo de los controles para no taparlos. */
+.lupa { position: absolute; z-index: 2; left: 0; top: 0; pointer-events: none; display: none; will-change: transform; }
+.con-lupa .lupa { display: block; }
+/* La luz llega de arriba a la izquierda: la sombra cae sobre las hojas hacia abajo y a la derecha */
+.lupa__sombra, .lupa__aro { position: absolute; max-width: none; }
+.lupa__sombra { opacity: .7; }
+.lupa__cristal { position: absolute; left: 0; top: 0; overflow: hidden; border-radius: 50%; contain: strict; }
+.lupa__cristal canvas { position: absolute; left: 0; top: 0; }
+.lupa__cristal canvas:first-child { will-change: transform; }
+.lupa__cristal canvas + canvas { visibility: hidden; }
+.lupa__cristal.en-vivo canvas + canvas { visibility: visible; }
+.lupa__cristal::after {                 /* la sombra del aro, vista a través del cristal */
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle farthest-side at 53% 54.5%, transparent 74%, rgb(24 14 4 / .1) 86%, rgb(24 14 4 / .4) 100%);
+}
+.atril.con-lupa { cursor: none; touch-action: none; }
+.con-lupa .pagina, .con-lupa .portada-libro { cursor: none; }
+.con-lupa .pagina a { cursor: pointer; }
+.zona-libro { position: relative; z-index: 2; }
+.mandos { position: relative; z-index: 3; }
+
+/* Columna derecha: ficha y, debajo, los controles del libro */
+.lateral { align-self: end; display: grid; gap: calc(14 * var(--u)); padding-bottom: calc(18 * var(--u)); }
+.mandos {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; padding: calc(6 * var(--u)) calc(8 * var(--u));
+  border: max(1px, calc(1.8 * var(--u))) solid transparent; border-radius: calc(24 * var(--u));
+  background: linear-gradient(#03213e, #010f21) padding-box, var(--borde-oro) border-box;
+  box-shadow: 0 calc(6 * var(--u)) calc(18 * var(--u)) rgb(10 4 0 / .55);
+  font: 600 max(13px, calc(20 * var(--u)))/1 var(--texto); font-stretch: 85%;
+}
+.mandos p { text-align: center; white-space: nowrap; }
+.mandos button { display: flex; align-items: center; justify-content: center; gap: .4em; min-height: max(34px, calc(44 * var(--u))); padding: 0 .75em; border-radius: 99px; color: var(--champan); font: inherit; transition: background .2s, opacity .2s; }
+.mandos__herramientas { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: calc(6 * var(--u)); }
+.mandos__herramientas button { flex: 1 1 auto; white-space: nowrap; padding: 0 .6em; }
+.mandos button[aria-pressed="true"], .mandos button[aria-pressed="true"]:hover { color: var(--tinta); background: var(--metal); box-shadow: 0 0 0 2px #fff3b4, 0 0 calc(16 * var(--u)) rgb(255 200 70 / .75); }
+.mandos svg, .lector__barra svg { width: 1.45em; height: 1.45em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.mandos button:hover:not(:disabled, [aria-pressed="true"]) { background: rgb(247 217 138 / .16); }
+.mandos button:disabled, .lector__barra button:disabled { opacity: .32; cursor: default; }
+.mandos i { grid-column: 1 / -1; height: 1px; margin: calc(4 * var(--u)) calc(14 * var(--u)); background: rgb(226 171 56 / .4); }
+
+.ficha-libro {
+  display: grid; gap: calc(14 * var(--u)); padding: calc(22 * var(--u)) calc(24 * var(--u)); text-align: center;
+  border: max(1px, calc(1.8 * var(--u))) solid transparent; border-radius: calc(24 * var(--u));
+  background: linear-gradient(#03233f, #010f21) padding-box, var(--borde-oro) border-box;
+  box-shadow: 0 calc(10 * var(--u)) calc(28 * var(--u)) rgb(10 4 0 / .55);
+  font: 400 max(12px, calc(20.5 * var(--u)))/1.36 var(--texto); font-stretch: 88%;
+}
+.ficha-libro div + div { border-top: 1px solid rgb(226 171 56 / .32); padding-top: calc(13 * var(--u)); }
+.ficha-libro dt { font: 700 1.24em/1.2 var(--serif); color: #f3c95a; margin-bottom: .2em; }
+.ficha-libro { position: relative; }        /* sujeta el reflejo: sin esto se extendería a toda la pantalla */
+.ficha-libro dd { text-wrap: balance; }
+.ficha-libro .autores { white-space: nowrap; }      /* un autor por línea */
+.ficha-libro div:first-child dd { text-align: justify; text-wrap: wrap; hyphens: auto; hyphenate-limit-chars: 7 3 3; }   /* solo la descripción va justificada */
+
+/* Lectura ampliada: la página se desplaza dentro de su propio visor */
+.lector { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; overflow: hidden; color: var(--marfil); background: var(--noche); }
+.lector[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.lector__barra { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 9px; background: var(--noche-negra); border-bottom: 2px solid #d99f34; font: 600 1rem/1 var(--texto); }
+.lector__barra button { display: flex; padding: .5em .8em; border-radius: 99px; color: var(--champan); font: inherit; }
+.lector__barra p { min-width: 8.5em; text-align: center; }
+.lector__barra .oro { position: absolute; right: 12px; color: var(--tinta); font: 800 1.1rem/1 var(--rotulo); padding: .5em 1.1em; }
+.lector__hoja { overflow: auto; padding: 18px 12px 28px; outline: none; scrollbar-color: #d99f34 #02122a; }
+.zoom { display: flex; align-items: center; gap: 4px; margin-left: 14px; padding-left: 18px; border-left: 1px solid rgb(226 171 56 / .5); }
+.zoom output { min-width: 3.6em; text-align: right; font-variant-numeric: tabular-nums; }
+.zoom input {
+  appearance: none; -webkit-appearance: none; width: clamp(110px, 17vw, 260px); height: 22px; background: none; cursor: pointer;
+  --pista: linear-gradient(90deg, #f4c443 calc(var(--lleno, .25) * 100%), #24395a 0);
+}
+.zoom input::-webkit-slider-runnable-track { height: 6px; border-radius: 9px; background: var(--pista); }
+.zoom input::-moz-range-track { height: 6px; border-radius: 9px; background: var(--pista); }
+.zoom input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: var(--metal); border: 1px solid #a86f14; box-shadow: 0 2px 6px rgb(0 0 0 / .6); }
+.zoom input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #f4c443; border: 1px solid #a86f14; }
+@media (max-width: 760px) {
+  .lector__barra { flex-wrap: wrap; justify-content: flex-start; row-gap: 2px; }
+  .lector__barra .oro { top: 8px; font-size: 1rem; }
+  .zoom { flex: 1 0 100%; margin: 0; padding: 0 6px; border: 0; }
+  .zoom input { flex: 1; width: auto; }
+}
+.lector__hoja .pagina { position: relative; left: auto; visibility: visible; cursor: auto; width: calc((100vw - 40px) * var(--zoom, .8)); height: auto; margin: 0 auto; box-shadow: 0 10px 40px rgb(0 0 0 / .6); }
+.lector__hoja .pagina::after { display: none; }
+.lector__hoja img { height: auto; aspect-ratio: 612 / 792; }
+
+/* Teléfonos en horizontal */
+@media (max-height: 480px) and (min-aspect-ratio: 3/2) {
+  .lectura { grid-template-columns: minmax(0, 1fr) 29vw; gap: 8px; padding: 0 8px 0 4px; }
+  .lateral { align-self: center; gap: 6px; padding: 0; }
+  .ficha-libro { gap: 4px; padding: 7px 12px; border-radius: 12px; font-size: 10.8px; line-height: 1.25; }
+  .ficha-libro div + div { padding-top: 4px; }
+  .mandos { padding: 0 4px 2px; border-radius: 14px; font-size: min(11.5px, 1.6vw); }
+  .mandos i { display: none; }
+  .mandos button { min-height: 30px; padding: 0 .4em; }
+}
+
+/* Pantallas casi cuadradas (tabletas horizontales): ficha y controles debajo */
+@media (max-aspect-ratio: 3/2) {
+  .escritorio { --corrido: calc(var(--iw) * .4); }
+  .lectura { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: calc(8 * var(--u)); padding: 0 calc(16 * var(--u)) calc(16 * var(--u)); }
+  .lateral { grid-template-columns: minmax(0, 1fr) auto; padding: 0; }
+  .mandos { align-content: center; }
+  .ficha-libro { grid-template-columns: 1.6fr 1.35fr .85fr .6fr; gap: calc(20 * var(--u)); padding: calc(14 * var(--u)) calc(20 * var(--u)); }
+  .ficha-libro div + div { border-top: 0; padding-top: 0; }
 }
 
 /* ---------- 7. PANTALLAS VERTICALES (tabletas y teléfonos) ---------- */
@@ -269,7 +533,7 @@ body.misma-pantalla .seccion { transition: none; }
   .pestana svg { width: calc(25 * var(--n)); height: calc(21 * var(--n)); }
   .pestana + .pestana::before { display: none; }
   .indicador { height: calc(50 * var(--n)); border-radius: calc(11 * var(--n)); }
-  .cinta-sup { transform-origin: 0 80px; transform: scale(1, .3); }   /* cinta corta: no invade el título */
+  .cinta-sup { transform: scale(1, .3); }   /* cinta corta: no invade el título */
 
   #sec-inicio.seccion { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; padding: calc(var(--alto-nav) + 10 * var(--u)) 0 calc(20 * var(--u)); }
   #sec-inicio .pos { position: relative; left: auto; top: auto; transform: none; flex: none; }
@@ -282,8 +546,21 @@ body.misma-pantalla .seccion { transition: none; }
   .paneles { flex-direction: column; gap: calc(30 * var(--u)); }
   .panel { flex: none; }
 
-  #sec-referenciando, #sec-disenando, #sec-creditos { --u: min(100vw / 900, 100vh / 1000); }
+  #sec-disenando, #sec-creditos { --u: min(100vw / 900, 100vh / 1000); }
   .desarrollo.pos { top: 52%; }
+
+  .escritorio::after { right: auto; left: 0; }      /* solo madera, sin objetos */
+  .escritorio::before { display: none; }
+  .lectura { padding: 0 3vw 3vw; gap: 2vw; }
+  .atril { --w: min((100cqw - 14px) / 2.07, (100cqh - 30px) * 612 / 792 / 1.03); }
+  .lateral { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .mandos { order: -1; justify-self: center; padding: 2px 10px; border-radius: 22px; font-size: clamp(12px, 3.6vw, 16px); }
+  .mandos p { min-width: 9.6em; }
+  .mandos button { min-height: 40px; }
+  .mandos__herramientas { justify-content: center; gap: 10px; }
+  .mandos i { margin: 2px 8px; }
+  .ficha-libro { grid-template-columns: 1fr 1fr; gap: 10px 16px; padding: 14px 16px; border-radius: 16px; font-size: clamp(11.5px, 1.9vw, 17px); }
+  .ficha-libro div:nth-child(-n+2) { grid-column: 1 / -1; }
 }
 /* En un teléfono vertical el póster ampliado se gira para leerse mejor */
 @media (max-aspect-ratio: 3/4) {
@@ -292,4 +569,4 @@ body.misma-pantalla .seccion { transition: none; }
 }
 
 /* ---------- 8. MOVIMIENTO REDUCIDO ---------- */
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
