@@ -1,8 +1,9 @@
 LIBRO DIGITAL DE LA PESTAÑA REFERENCIANDO
 
-marco-de-referencia.pdf   PDF original
-paginas/                  Una imagen por página, para leer en reposo
-paginas-animadas.js       Las páginas 1 a 4 incrustadas, para la hoja en movimiento
+marco-de-referencia.pdf   PDF original más una hoja en blanco tras la portada y otra al final
+paginas/                  Una imagen por página, en el orden del libro
+                          (1 = portada, 2 = frase manuscrita, 11 = hoja en blanco)
+paginas-animadas.js       Portada, ilustraciones y texto de cada página, para dibujarlas nítidas
 
 Si el PDF cambia hay que volver a generar las imágenes y paginas-animadas.js,
-y ajustar en index.html y assets/js/libro.js el número de páginas.
+y ajustar los <div class="pagina"> de index.html. El total debe ser impar.

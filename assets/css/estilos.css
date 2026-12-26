@@ -93,6 +93,17 @@ body.misma-pantalla .seccion { transition: none; }
   font: 600 calc(44.5 * var(--u))/1 var(--serif); white-space: nowrap;
 }
 .marca svg { width: calc(74 * var(--u)); height: calc(56 * var(--u)); color: #f0bd48; }
+/* "Portafolio Académico": un destello de plata recorre las letras y, a su paso, el
+   título resplandece. Entre un destello y otro queda en su color de siempre. */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .marca span {
+    background: linear-gradient(105deg, #fbfaf7 40%, #9fb2c9 45.5%, #dfe8f2 48.5%, #fff 50%, #dfe8f2 51.5%, #9fb2c9 54.5%, #fbfaf7 60%) 100% 0 / 300% 100% no-repeat;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    animation: destello-titulo 5.5s cubic-bezier(.45, .1, .4, 1) infinite, halo-titulo 5.5s ease-in-out infinite;
+  }
+}
+@keyframes destello-titulo { 0%, 8% { background-position: 100% 0; } 58%, 100% { background-position: 0 0; } }
+@keyframes halo-titulo { 0%, 8%, 72%, 100% { filter: drop-shadow(0 0 0 rgb(225 238 255 / 0)); } 36% { filter: drop-shadow(0 0 calc(9 * var(--u)) rgb(225 238 255 / .75)); } }
 .marca::after { content: ""; width: calc(2.5 * var(--u)); height: calc(42 * var(--u)); margin-left: calc(36 * var(--u)); background: linear-gradient(#ffe48c, #c98d22); }
 
 .pestanas { position: relative; flex: 1; display: flex; align-items: center; justify-content: space-between; margin-left: calc(38 * var(--u)); }
@@ -146,9 +157,9 @@ body.misma-pantalla .seccion { transition: none; }
 
 .logos {
   display: grid; grid-template-columns: 49.6% auto 1fr; align-items: center; justify-items: center;
-  width: calc(734 * var(--u)); height: calc(149 * var(--u)); padding-left: calc(10 * var(--u));
+  isolation: isolate; width: calc(734 * var(--u)); height: calc(149 * var(--u)); padding-left: calc(10 * var(--u));
 }
-.logos__placa { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 calc(5 * var(--u)) calc(9 * var(--u)) rgb(0 0 0 / .5)); }
+.logos__placa { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 calc(5 * var(--u)) calc(9 * var(--u)) rgb(0 0 0 / .5)); }
 .logos img { position: relative; height: auto; }       /* proporción original */
 .logo-universidad { width: calc(278 * var(--u)); }
 .logo-maestria { width: calc(330 * var(--u)); }
@@ -264,6 +275,9 @@ luz-lustre { position: absolute; z-index: -1; inset: 0; overflow: hidden; border
 luz-franja { position: absolute; top: -20%; bottom: -20%; left: 0; width: 38%; background: linear-gradient(90deg, transparent, var(--luz-borde) 32%, var(--luz-centro) 52%, var(--luz-borde) 68%, transparent); }
 .etiqueta, .ficha, .grupo h2, .panel, .panel h2, .ficha-libro, .mandos, .placa { isolation: isolate; }   /* el reflejo pasa por detrás del texto */
 .etiqueta { overflow: hidden; }
+/* El reflejo de la placa de los escudos respeta su silueta y pasa por detrás de los logotipos */
+.logos luz-lustre { clip-path: polygon(0 88%, .1% 81%, 3.3% 15%, 4.2% 5%, 6.8% 0, 96.5% 0, 99% 5%, 100% 17%, 100% 83%, 99% 95%, 96.5% 100%, 3.5% 100%, 1% 96%); }
+.logos luz-franja { width: 26%; }
 
 /* ---------- 5. IDENTIFICACIÓN ---------- */
 #sec-identificacion { --u: min(100vw / 1671, 100vh / 735); --u: min(100vw / 1671, 100dvh / 735); }
@@ -338,19 +352,29 @@ luz-franja { position: absolute; top: -20%; bottom: -20%; left: 0; width: 38%; b
 
 .lectura {
   position: absolute; z-index: 2; inset: var(--alto-nav) 0 0;
-  display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) calc(338 * var(--u)); gap: calc(14 * var(--u));
+  display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) calc(388 * var(--u)); gap: calc(14 * var(--u));
   padding: 0 calc(16 * var(--u)) 0 calc(12 * var(--u));
 }
-.zona-libro { container-type: size; min-width: 0; min-height: 0; display: grid; place-items: center; padding-top: calc(8 * var(--u)); }
+.zona-libro { container-type: size; min-width: 0; min-height: 0; display: grid; align-items: center; justify-items: start; padding-top: calc(8 * var(--u)); }
 .atril {
-  /* La página más grande que cabe a lo ancho y a lo alto */
-  --w: min((100cqw - 10 * var(--u)) / 2.06, (100cqh - 26 * var(--u)) * 612 / 792 / 1.03);
+  /* La página más grande que cabe a lo ancho y a lo alto, dejando a la izquierda sitio para el esfero */
+  --reserva: calc(122 * var(--u));
+  --w: min((100cqw - var(--reserva) - 10 * var(--u)) / 2.06, (100cqh - 26 * var(--u)) * 612 / 792 / 1.03);
   --h: calc(var(--w) * 792 / 612); --mv: calc(var(--h) * .0125); --mh: calc(var(--w) * .025);
-  position: relative; width: calc(var(--w) * 2); height: var(--h);
+  --hueco-izq: calc((100cqw - var(--w) * 2) * var(--reparto, .76));     /* la mayor parte del espacio libre, a la izquierda */
+  position: relative; margin-left: var(--hueco-izq); width: calc(var(--w) * 2); height: var(--h);
   outline: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: pan-y;
 }
 .atril:focus-visible { outline: 2px solid #ffe48c; outline-offset: calc(9 * var(--u)); border-radius: 6px; }
 .tomo { position: absolute; inset: 0; }   /* fijo: cerrado ocupa la mitad derecha y nunca se desplaza */
+
+/* Esfero sobre la mesa: pegado al borde izquierdo y siempre por fuera del libro abierto.
+   Si no hay sitio, se sale por el borde de la pantalla en vez de quedar bajo el libro. */
+.esfero {
+  --ancho: calc(var(--w) * .4);
+  position: absolute; width: var(--ancho); height: auto; top: 33%; pointer-events: none;
+  left: min(calc(-1 * var(--hueco-izq) - var(--ancho) * .2), calc(var(--w) * -.05 - var(--ancho)));
+}
 
 /* Sombra del libro sobre la madera */
 .proyeccion {
@@ -387,9 +411,9 @@ luz-franja { position: absolute; top: -20%; bottom: -20%; left: 0; width: 38%; b
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: max(4px, 1.1%);
   background: repeating-linear-gradient(#f7f1e3 0 1px, #b8a888 1px 1.7px);
 }
-.canto--der { left: 50%; width: calc(50% + var(--w) * .0315); }
-.canto--izq { right: 50%; width: calc(50% + var(--w) * .019); opacity: var(--tapa-izq, 0); }
-.tablero--izq:has(canvas) ~ .canto--izq { display: none; }     /* ya viene dibujado en la tapa */
+.canto--der { left: 50%; width: calc(50% + var(--w) * .0315 * var(--restantes, 5) / var(--total, 5)); opacity: min(1, var(--restantes, 1)); }
+/* Al abrir la portada no hay hojas a la izquierda; aparece una por cada hoja que se pasa */
+.canto--izq { right: 50%; width: calc(50% + var(--w) * .0045 * var(--sueltas, 0)); opacity: min(var(--tapa-izq, 0), var(--sueltas, 0)); }
 
 .pagina { position: absolute; top: 0; width: 50%; height: 100%; background: #fff; visibility: hidden; cursor: pointer; }
 .pagina.visible { visibility: visible; }
@@ -457,7 +481,7 @@ luz-franja { position: absolute; top: -20%; bottom: -20%; left: 0; width: 38%; b
 .mandos i { grid-column: 1 / -1; height: 1px; margin: calc(4 * var(--u)) calc(14 * var(--u)); background: rgb(226 171 56 / .4); }
 
 .ficha-libro {
-  display: grid; gap: calc(14 * var(--u)); padding: calc(22 * var(--u)) calc(24 * var(--u)); text-align: center;
+  display: grid; gap: calc(14 * var(--u)); padding: calc(22 * var(--u)) calc(15 * var(--u)); text-align: center;
   border: max(1px, calc(1.8 * var(--u))) solid transparent; border-radius: calc(24 * var(--u));
   background: linear-gradient(#03233f, #010f21) padding-box, var(--borde-oro) border-box;
   box-shadow: 0 calc(10 * var(--u)) calc(28 * var(--u)) rgb(10 4 0 / .55);
@@ -468,7 +492,7 @@ luz-franja { position: absolute; top: -20%; bottom: -20%; left: 0; width: 38%; b
 .ficha-libro { position: relative; }        /* sujeta el reflejo: sin esto se extendería a toda la pantalla */
 .ficha-libro dd { text-wrap: balance; }
 .ficha-libro .autores { white-space: nowrap; }      /* un autor por línea */
-.ficha-libro div:first-child dd { text-align: justify; text-wrap: wrap; hyphens: auto; hyphenate-limit-chars: 7 3 3; }   /* solo la descripción va justificada */
+.ficha-libro div:first-child dd { text-align: justify; text-wrap: pretty; hyphens: none; }   /* solo la descripción va justificada */
 
 /* Lectura ampliada: la página se desplaza dentro de su propio visor */
 .lector { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; overflow: hidden; color: var(--marfil); background: var(--noche); }
@@ -512,6 +536,8 @@ luz-franja { position: absolute; top: -20%; bottom: -20%; left: 0; width: 38%; b
 /* Pantallas casi cuadradas (tabletas horizontales): ficha y controles debajo */
 @media (max-aspect-ratio: 3/2) {
   .escritorio { --corrido: calc(var(--iw) * .4); }
+  .esfero { display: none; }              /* aquí el libro ocupa todo el ancho */
+  .atril { --reserva: 0px; --reparto: .5; }
   .lectura { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: calc(8 * var(--u)); padding: 0 calc(16 * var(--u)) calc(16 * var(--u)); }
   .lateral { grid-template-columns: minmax(0, 1fr) auto; padding: 0; }
   .mandos { align-content: center; }

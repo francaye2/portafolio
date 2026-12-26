@@ -23,7 +23,7 @@ const Luces = (() => {
   const ENTRE_TARJETAS = [5200, 8200];
   const DURACION_LUSTRE = 1600;
   const ENTRE_ROTULOS = 1450;               // rótulos dorados de Inicio: uno tras otro, sin descanso
-  const ROTULOS = "#sec-inicio :is(.etiqueta, .grupo h2)";
+  const ROTULOS = "#sec-inicio :is(.etiqueta, .logos, .grupo h2)";   // y la placa de los escudos
 
   const BORDES = {
     "sec-inicio": ".grupo ul",
@@ -141,15 +141,15 @@ const Luces = (() => {
 
   /* ---------- Franja que cruza una tarjeta y se desvanece ---------- */
   function lustrar(caja) {
-    const dorada = caja.matches(".etiqueta, .grupo h2"), capa = document.createElement("luz-lustre"), franja = document.createElement("luz-franja");   // nombres propios: ningún estilo ajeno los toca
+    const dorada = caja.matches(".etiqueta, .grupo h2"), placa = caja.matches(".logos"), duracion = placa ? 2300 : DURACION_LUSTRE, capa = document.createElement("luz-lustre"), franja = document.createElement("luz-franja");   // nombres propios: ningún estilo ajeno los toca
     if (!caja.offsetWidth) return;
     if (getComputedStyle(caja).position === "static") caja.style.position = "relative";   // el reflejo nunca sale de su tarjeta
-    capa.style.setProperty("--luz-borde", dorada ? "rgb(255 246 200 / .28)" : "rgb(247 217 138 / .07)");
-    capa.style.setProperty("--luz-centro", dorada ? "rgb(255 253 236 / .72)" : "rgb(252 232 178 / .24)");
+    capa.style.setProperty("--luz-borde", placa ? "rgb(128 146 170 / .5)" : dorada ? "rgb(255 246 200 / .28)" : "rgb(247 217 138 / .07)");
+    capa.style.setProperty("--luz-centro", placa ? "rgb(255 255 255 / .98)" : dorada ? "rgb(255 253 236 / .72)" : "rgb(252 232 178 / .24)");
     capa.append(franja);
     caja.append(capa);
-    franja.animate({ transform: ["translateX(-110%) skewX(-18deg)", "translateX(275%) skewX(-18deg)"] }, { duration: DURACION_LUSTRE, easing: "cubic-bezier(.35, .1, .4, 1)", fill: "both" });
-    const vida = capa.animate({ opacity: [0, 1, 1, 0], offset: [0, .2, .6, 1] }, { duration: DURACION_LUSTRE, fill: "both" });
+    franja.animate({ transform: ["translateX(-110%) skewX(-18deg)", "translateX(275%) skewX(-18deg)"] }, { duration: duracion, easing: placa ? "cubic-bezier(.4, .2, .5, .9)" : "cubic-bezier(.35, .1, .4, 1)", fill: "both" });
+    const vida = capa.animate({ opacity: [0, 1, 1, 0], offset: placa ? [0, .1, .85, 1] : [0, .2, .6, 1] }, { duration: duracion, fill: "both" });
     const fin = () => { activos.delete(capa); capa.remove(); };
     activos.set(capa, fin);
     vida.onfinish = fin;
@@ -185,6 +185,7 @@ const Luces = (() => {
     if (document.hidden || document.querySelector(".al-dorso")) return;        // primero terminan las tarjetas
     const rotulo = rotulos[turno++ % rotulos.length];
     lustrar(rotulo);
+    if (rotulo.matches(".logos")) return;                                       // la placa solo refleja, no resplandece
     const u = rotulo.offsetHeight / 48;
     rotulo.animate([{ boxShadow: "0 0 0 0 rgb(255 205 90 / 0)" }, { boxShadow: `0 0 ${22 * u}px ${2 * u}px rgb(255 205 90 / .6)`, offset: .45 }, { boxShadow: "0 0 0 0 rgb(255 205 90 / 0)" }],
       { duration: DURACION_LUSTRE, easing: "ease-in-out", composite: "add" });

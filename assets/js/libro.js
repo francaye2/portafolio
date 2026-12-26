@@ -13,7 +13,6 @@
    Para cambiar el libro: ver assets/ebook/LEEME.txt
    ========================================================== */
 const Libro = (() => {
-  const PAGINAS = 5;                                  // impar: ninguna queda sin pareja
   const DURACION_HOJA = 1300, DURACION_TAPA = 1500;   // milisegundos
   const ARCO = .56;                                   // cuánto se curva el papel
   const ESQUINA = .16;                                // cuánto se adelanta la esquina inferior
@@ -26,7 +25,11 @@ const Libro = (() => {
   const atras = $("libro-atras"), adelante = $("libro-adelante"), rotulo = $("libro-estado");
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
 
-  const ULTIMA = (PAGINAS - 1) / 2;     // aperturas: 0 = cerrado, 1 = págs. 2-3, 2 = 4-5
+  const PAGINAS = paginas.size + 1;     // la portada y las páginas de index.html; impar: ninguna sin pareja
+  const ULTIMA = (PAGINAS - 1) / 2;     // aperturas: 0 = cerrado, 1 = págs. 2-3, 2 = 4-5...
+  // Las hojas en blanco no llevan data-numero: ni se cuentan ni salen en "Abrir documento"
+  const numero = n => n === 1 ? 1 : +paginas.get(n)?.dataset.numero || 0;
+  const TOTAL = Math.max(...Array.from({ length: PAGINAS }, (_, i) => numero(i + 1)));
   let apertura = 0, cuadro = 0, terminar = null;
 
   /* ---------- Sonido: suena una vez por cada hoja ---------- */
@@ -43,13 +46,22 @@ const Libro = (() => {
     portada.classList.toggle("visible", derecha === 1);
   }
   const sombraIzquierda = v => tomo.style.setProperty("--abierto", v.toFixed(3));   // sombra sobre la mesa
+  /* Hojas sueltas a cada lado: al abrir solo hay portada a la izquierda y, al
+     terminar, solo contraportada a la derecha. Una a una pasan de un lado al otro. */
+  function grosor(izquierda, derecha) {
+    tomo.style.setProperty("--sueltas", Math.max(0, izquierda));
+    tomo.style.setProperty("--restantes", Math.max(0, derecha));
+    tomo.style.setProperty("--total", ULTIMA);
+  }
   function reposar() {
     ver(apertura ? apertura * 2 : 0, apertura * 2 + 1);
     sombraIzquierda(apertura ? 1 : 0);
     tomo.style.setProperty("--tapa-izq", apertura ? 1 : 0);
+    grosor(apertura - 1, ULTIMA - apertura);
     atras.disabled = apertura === 0;
     adelante.disabled = apertura === ULTIMA;
-    rotulo.textContent = apertura ? `Páginas ${apertura * 2} y ${apertura * 2 + 1} de ${PAGINAS}` : "Portada";
+    const vistas = [numero(apertura * 2), numero(apertura * 2 + 1)].filter(Boolean);
+    rotulo.textContent = !apertura ? "Portada" : `${vistas.length > 1 ? "Páginas" : "Página"} ${vistas.join(" y ")} de ${TOTAL}`;
   }
 
   /* ==========================================================
@@ -130,6 +142,38 @@ const Libro = (() => {
   // Menor número de píxeles CSS que equivale a un número entero de píxeles reales (125 % → 4, 150 % → 2)
   function multiplo(r) { for (let n = 1; n <= 10; n++) if (Math.abs(n * r - Math.round(n * r)) < .002) return n; return 1; }
 
+  /* ---------- Texto nítido ----------
+     Las palabras se escriben como texto, no como dibujo, y cada renglón se apoya en
+     un píxel exacto de la pantalla. La altura de las minúsculas también se ajusta a
+     píxeles enteros: así los trazos salen negros y no repartidos en grises. */
+  const LETRA = 'Arial, "Liberation Sans", Arimo, Helvetica, sans-serif', ALTO_X = .519;
+  function escribir(x, n, w, h) {
+    const ex = w / 612, ey = h / 792;
+    x.textBaseline = "alphabetic"; x.textRendering = "geometricPrecision"; x.fontKerning = "none";
+    let letra = "";
+    for (const [px, py, tam, negrita, color, ancho, palabra] of TEXTO_PAGINAS[n] || []) {
+      const t = tam * ex, alta = t * ALTO_X, sy = alta < 14 ? Math.max(1, Math.round(alta + .15)) / alta : 1;
+      const f = `${negrita ? 700 : 400} ${t}px ${LETRA}`;
+      if (f !== letra) x.font = letra = f;
+      const sx = ancho * ex / x.measureText(palabra).width;          // ocupa el mismo ancho que en el PDF
+      x.setTransform(sx, 0, 0, sy, px * ex, Math.round(py * ey));
+      x.fillStyle = color;
+      x.fillText(palabra, 0, 0);
+      if (alta < 14) { x.globalAlpha = .35; x.fillText(palabra, 0, 0); x.globalAlpha = 1; }   // refuerza el negro del trazo
+    }
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    if (letra) enfocar(x, w, h, .28 * Math.min(1, Math.max(0, (16 - w * .0131) / 8)));
+  }
+
+  /* Enfoque: aclara los bordes grises a los lados de cada trazo. Cuanto más pequeña
+     es la letra en pantalla, más se nota la diferencia; en letra grande no se usa. */
+  function enfocar(x, w, h, fuerza) {
+    if (fuerza < .02) return;
+    const foto = x.getImageData(0, 0, w, h), d = foto.data, o = new Uint8ClampedArray(d), centro = 1 + 2 * fuerza;
+    for (let i = 4; i < d.length - 4; i++) if ((i & 3) !== 3 && (o[i] !== 255 || o[i - 4] !== 255 || o[i + 4] !== 255)) d[i] = o[i] * centro - fuerza * (o[i - 4] + o[i + 4]);
+    x.putImageData(foto, 0, 0);
+  }
+
   const Motor = (() => {
     let gl, prog, progSombra, plano, u = {}, mallas = {}, texturas = null, medidas = null, imagenes = null;
 
@@ -170,12 +214,12 @@ const Libro = (() => {
         cantos: [malla(1, 1, (x, y) => [1, y, x]), malla(1, 1, (x, y) => [x, 0, y]), malla(1, 1, (x, y) => [x, 1, y])],
       };
       lienzo.addEventListener("webglcontextlost", () => { texturas = null; });
-      imagenes = await Promise.all([1, 2, 3, 4].map(async n => { const im = new Image(); im.src = PAGINAS_ANIMADAS[n]; await im.decode(); return im; }));
+      imagenes = await Promise.all(Array.from({ length: PAGINAS }, (_, i) => i + 1).map(async n => { const im = new Image(); im.src = PAGINAS_ANIMADAS[n]; await im.decode(); return im; }));
       preparar();
     }
 
     /* ---------- Texturas al tamaño exacto en pantalla: el texto no cambia al moverse ---------- */
-    const crearLienzo = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d")]; };
+    const crearLienzo = (w, h, lectura = false) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d", { willReadFrequently: lectura })]; };
     function rampa(x, x0, y0, x1, y1, pasos) { const g = x.createLinearGradient(x0, y0, x1, y1); pasos.forEach(([p, c]) => g.addColorStop(p, c)); return g; }
 
     function dibujarPortada(W, H, w, alto) {
@@ -194,16 +238,20 @@ const Libro = (() => {
       x.beginPath(); x.roundRect(0, 0, W, H, [r, 0, 0, r]); x.clip();
       x.fillStyle = rampa(x, 0, 0, W, H, [[0, "#17427c"], [.45, "#0b2757"], [1, "#061a3c"]]); x.fillRect(0, 0, W, H);
       x.strokeStyle = "#d9a63f"; x.lineWidth = Math.max(2, w * .005); x.beginPath(); x.roundRect(0, 0, W, H, [r, 0, 0, r]); x.stroke();
-      const capa = Math.max(1, w * .0026), borde = w * .019;
-      for (let i = 0; i * capa * 1.7 < borde; i++) { x.fillStyle = "#f7f1e3"; x.fillRect(W - w - borde + i * capa * 1.7, y0, capa * 1.7, h * 1.0075); x.fillStyle = "#b8a888"; x.fillRect(W - w - borde + i * capa * 1.7, y0, capa * .7, h * 1.0075); }
-      x.fillStyle = "#f7f1e3"; x.fillRect(W - w - borde, y0 + h, w + borde, h * .0075); x.fillStyle = "#b8a888"; x.fillRect(W - w - borde, y0 + h + Math.round(h * .003), w + borde, 1);
+      // Solo el cartón y su hoja pegada: aquí todavía no hay ninguna hoja suelta
       x.fillStyle = "#fff"; x.fillRect(W - w, y0, w, h);
       x.drawImage(imagenes[1], W - w, y0, w, h);
       x.fillStyle = rampa(x, W, 0, W - w, 0, [[0, "rgba(30,20,8,.5)"], [.016, "rgba(30,20,8,.2)"], [.045, "rgba(30,20,8,.08)"], [.1, "rgba(30,20,8,0)"], [1, "rgba(30,20,8,0)"]]);
       x.fillRect(W - w, y0, w, h);
       return c;
     }
-    function dibujarPagina(im, w, h) { const [c, x] = crearLienzo(w, h); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h); return c; }
+    function dibujarPagina(n, w, h) {
+      const [c, x] = crearLienzo(w, h, true);
+      x.fillStyle = "#fff"; x.fillRect(0, 0, w, h);
+      escribir(x, n, w, h);
+      x.imageSmoothingQuality = "high"; x.drawImage(imagenes[n - 1], 0, 0, w, h);   // ilustraciones, encima
+      return c;
+    }
 
     function textura(origen) {
       const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x);
@@ -240,9 +288,11 @@ const Libro = (() => {
       medidas = { clave, lomo, area: [lienzo.width, lienzo.height], hoja: { der: W, izq: W, alto: H, cy }, tapa: { der: Wt, izq: Wt, alto: Ht, cy } };
 
       const frente = dibujarPortada(Wt, Ht, der, H);
-      if (texturas) Object.values(texturas).flat().forEach(x => gl.deleteTexture(x));
+      if (texturas) [...texturas.tapa, ...texturas.hojas.flat()].forEach(x => gl.deleteTexture(x));
       const dorso = dibujarContratapa(Wt, Ht, izqW, H);
-      texturas = { tapa: [textura(frente), textura(dorso)], hoja: [textura(dibujarPagina(imagenes[2], der, H)), textura(dibujarPagina(imagenes[3], izqW, H))] };
+      const hojas = new Map([...paginas.keys()].map(n => [n, dibujarPagina(n, n % 2 ? der : izqW, H)]));
+      // hojas[k]: anverso y reverso de la hoja que se pasa desde la apertura k
+      texturas = { tapa: [textura(frente), textura(dorso)], hojas: Array.from({ length: ULTIMA }, (_, k) => k ? [textura(hojas.get(2 * k + 1)), textura(hojas.get(2 * k + 2))] : []) };
       // La tapa quieta, por fuera y por dentro, es la misma imagen que la tapa en movimiento
       for (const [caja, imagen] of [[portada, frente], [tomo.querySelector(".tablero--izq"), dorso]]) { caja.querySelector("canvas")?.remove(); caja.append(imagen); }
       // Tamaño exacto en pantalla: se copia cada píxel sin promediarlo con el vecino
@@ -250,7 +300,7 @@ const Libro = (() => {
       // Las páginas quietas usan la misma imagen que la hoja en movimiento
       paginas.forEach((p, n) => {
         p.querySelector("canvas")?.remove();
-        p.append(dibujarPagina(n < 5 ? imagenes[n - 1] : p.querySelector("img"), n % 2 ? der : izqW, H));
+        p.append(hojas.get(n));
       });
       const [sw, sh] = plano.tam = medidas.area.map(v => Math.ceil(v / REDUCCION));
       gl.bindTexture(gl.TEXTURE_2D, plano.tx);
@@ -263,15 +313,15 @@ const Libro = (() => {
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     }
 
-    function dibujar(tipo, t) {
-      const m = medidas[tipo], tapa = tipo === "tapa", ancho = t < .5 ? m.der : m.izq;
+    function dibujar(menor, t) {                           // menor: apertura desde la que se pasa la hoja
+      const tapa = menor === 0, m = medidas[tapa ? "tapa" : "hoja"], caras = tapa ? texturas.tapa : texturas.hojas[menor], ancho = t < .5 ? m.der : m.izq;
       gl.useProgram(prog); gl.clearColor(0, 0, 0, 0);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.DEPTH_TEST);
       gl.uniform1f(u.t, t); gl.uniform1f(u.arco, tapa ? 0 : ARCO); gl.uniform1f(u.esquina, tapa ? 0 : ESQUINA);
       // La tapa dura (18) apenas crece al levantarse; el papel (7.5) sí
       gl.uniform1f(u.grosor, tapa ? GROSOR_TAPA * ancho : 0); gl.uniform1f(u.camara, ancho * (tapa ? 18 : 7.5)); gl.uniform1f(u.papel, tapa ? 0 : 1);
       gl.uniform2f(u.tam, ancho, m.alto); gl.uniform2f(u.lomo, medidas.lomo, m.cy); gl.uniform2f(u.area, ...medidas.area);
-      [0, 1].forEach(i => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, texturas[tipo][i]); });
+      [0, 1].forEach(i => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, caras[i]); });
       const pintar = (q, parte) => { gl.uniform1i(u.parte, parte); gl.bindVertexArray(q.vao); gl.drawElements(gl.TRIANGLES, q.n, gl.UNSIGNED_SHORT, 0); };
 
       // 1. Sombra sobre las páginas de abajo (solo dentro del libro)
@@ -287,14 +337,14 @@ const Libro = (() => {
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, plano.tx);
       gl.bindVertexArray(mallas.dorso.vao); gl.drawElements(gl.TRIANGLES, mallas.dorso.n, gl.UNSIGNED_SHORT, 0);
       gl.disable(gl.SCISSOR_TEST); gl.enable(gl.DEPTH_TEST);
-      gl.useProgram(prog); gl.bindTexture(gl.TEXTURE_2D, texturas[tipo][0]);
+      gl.useProgram(prog); gl.bindTexture(gl.TEXTURE_2D, caras[0]);
 
       // 2. La hoja o la tapa
       gl.depthFunc(gl.LEQUAL); gl.uniform3f(u.luz, 0, 0, 0);
       if (tapa) { pintar(mallas.dorso, 2); pintar(mallas.frente, 1); if (t > .01 && t < .99) mallas.cantos.forEach(q => pintar(q, 3)); }
       else pintar(mallas.hoja, 0);
     }
-    return { iniciar, preparar, dibujar, get listo() { return !!texturas; } };
+    return { iniciar, preparar, dibujar, dibujarPagina, get listo() { return !!texturas; } };
   })();
 
   /* ==========================================================
@@ -304,22 +354,23 @@ const Libro = (() => {
      lo hace la tarjeta gráfica, sin volver a dibujar, y por eso va fluida.
      ========================================================== */
   const Lupa = (() => {
-    const AUMENTO = 1.25;                                // mínimo; ver "zoom" en medir()
+    const AUMENTO = 1.12;                                // mínimo; ver "zoom" en medir()
     const SUAVIDAD = 32;                                 // milisegundos que tarda en alcanzar al cursor
     const PNG = { ancho: 1536, alto: 1024, x: 411.7, y: 400.4, radio: 336.6 };   // centro y radio del cristal en lupa.png
     const marco = atril.querySelector(".lupa"), aro = marco.querySelector(".lupa__aro"), sombra = marco.querySelector(".lupa__sombra");
     const cristal = marco.querySelector(".lupa__cristal"), [mundo, vivo] = cristal.querySelectorAll("canvas");
     const boton = $("libro-lupa"), mesa = document.querySelector(".escritorio");
     const madera = new Image(); madera.src = "assets/images/escritorio.webp";
+    const esfero = atril.querySelector(".esfero");
     let activa = false, g = null, meta = null, punto = null, cuadroLupa = 0, previo = 0, turno = 0;
     const nitidas = new Map();                           // página → imagen al tamaño ampliado
 
     function medir() {
       const w = atril.clientWidth / 2, h = atril.clientHeight, r = escala(), s = multiplo(r), mas = v => Math.ceil(v / s) * s;
-      const radio = Math.max(74, w * .37), k = radio / PNG.radio;
+      const radio = Math.max(74, w * .41), k = radio / PNG.radio;
       // El aumento justo para leer y abarcar el máximo de texto. En pantallas
       // pequeñas la letra es diminuta: allí aumenta algo más.
-      const zoom = Math.max(AUMENTO, Math.min(650 / w, 430 / w + .7));
+      const zoom = Math.max(AUMENTO, 1 + (Math.min(650 / w, 430 / w + .7) - 1) * .45);
       const lado = mas(radio * 1.06) * 2, margen = mas(lado / 2);          // el cristal queda un poco bajo el aro
       const caja = atril.getBoundingClientRect(), fondo = mesa.getBoundingClientRect(), foto = getComputedStyle(mesa, "::after");
       const iw = parseFloat(foto.width), ix = fondo.right - parseFloat(foto.right) - iw - caja.left;
@@ -366,12 +417,14 @@ const Libro = (() => {
         x.save(); x.translate(foto.x, 0); x.scale(-1, 1); x.drawImage(madera, 0, foto.y, foto.w, foto.h); x.restore();
         x.fillStyle = "rgba(1,13,29,.3)"; x.fillRect(-ox / z, -oy / z, W, H);
       }
+      if (esfero.offsetWidth && esfero.complete) x.drawImage(esfero, esfero.offsetLeft, esfero.offsetTop, esfero.offsetWidth, esfero.offsetHeight);
       const cerrado = portada.classList.contains("visible"), abierto = !cerrado && tomo.style.getPropertyValue("--tapa-izq") !== "0";
       const izq = abierto ? -mh : w - .022 * w, der = w * 2 + mh + w * .012;
       x.fillStyle = "#0b2757"; x.fillRect(izq, -mv, der - izq, h + 2 * mv);
       x.strokeStyle = "#d9a63f"; x.lineWidth = w * .0025; x.strokeRect(izq, -mv, der - izq, h + 2 * mv);
       const canto = (a, b) => { x.fillStyle = "#f7f1e3"; x.fillRect(a, .001 * h, b - a, h * 1.0065); x.fillStyle = "#b8a888"; for (let i = a + w * .002; i < b; i += w * .0045) x.fillRect(i, .001 * h, w * .0016, h * 1.0065); };
-      canto(w * 2, w * 2 + w * .0315); if (abierto) canto(-w * .019, 0);
+      const quedan = +tomo.style.getPropertyValue("--restantes"); if (quedan) canto(w * 2, w * 2 + w * .0315 * quedan / ULTIMA); 
+      const sueltas = +tomo.style.getPropertyValue("--sueltas"); if (abierto && sueltas) canto(-w * .0045 * sueltas, 0);
       for (const [n, p] of paginas) {
         if (!p.classList.contains("visible")) continue;
         const x0 = n % 2 ? w : 0, s = x.createLinearGradient(w, 0, n % 2 ? w * 2 : 0, 0);
@@ -388,10 +441,10 @@ const Libro = (() => {
     function nitida(n) {
       if (nitidas.has(n)) return;
       const { w, h, zoom, r, mv, mh } = g, z = zoom * r, tapa = n === 1;
+      if (!tapa) return void nitidas.set(n, Motor.dibujarPagina(n, Math.round(w * z), Math.round(h * z)));
       const c = document.createElement("canvas"), x = c.getContext("2d");
-      c.width = Math.round((w + (tapa ? mh : 0)) * z); c.height = Math.round((h + (tapa ? 2 * mv : 0)) * z);
-      x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = "high";
-      x.drawImage((tapa ? portada : paginas.get(n)).querySelector("img"), 0, 0, c.width, c.height);
+      c.width = Math.round((w + mh) * z); c.height = Math.round((h + 2 * mv) * z);
+      x.imageSmoothingQuality = "high"; x.drawImage(portada.querySelector("img"), 0, 0, c.width, c.height);
       nitidas.set(n, c);
     }
     function componer() {
@@ -495,7 +548,7 @@ const Libro = (() => {
     const duracion = tipo === "tapa" ? DURACION_TAPA : DURACION_HOJA;
     const pintar = p => {
       const t = sentido > 0 ? ritmo(p) : 1 - ritmo(p);
-      Motor.dibujar(tipo, t);
+      Motor.dibujar(menor, t);
       if (tipo === "tapa") { sombraIzquierda(Math.max(0, -Math.cos(Math.PI * t))); }
       Lupa.hoja();                                      // mismo fotograma que la hoja
     };
@@ -513,6 +566,7 @@ const Libro = (() => {
         pintar(0);
         lienzo.style.visibility = "visible";
         ver(menor * 2, menor * 2 + 3);
+        grosor(menor - 1, ULTIMA - menor - 1);          // la hoja en el aire no está en ningún lado
         if (tipo === "tapa") tomo.style.setProperty("--tapa-izq", 0);
       }
       avance += Math.min(48, ahora - previo || 0);      // si el equipo se demora, no da saltos
@@ -551,16 +605,18 @@ const Libro = (() => {
   /* ---------- Abrir documento: visor independiente ---------- */
   const lector = $("lector"), visor = $("lector-hoja");
   let ampliada = 1;
+  const vecina = paso => { for (let n = ampliada + paso; n >= 1 && n <= PAGINAS; n += paso) if (numero(n)) return n; return 0; };
   function ampliar(n) {
+    if (!n) return;
     ampliada = n;
     let copia;
     if (n === 1) { copia = document.createElement("div"); copia.className = "pagina"; copia.append(portada.querySelector("img").cloneNode()); }
     else { copia = paginas.get(n).cloneNode(true); copia.querySelector("canvas")?.remove(); }
     visor.replaceChildren(copia);
     visor.scrollTop = 0;
-    $("lector-estado").textContent = `Página ${n} de ${PAGINAS}`;
-    $("lector-atras").disabled = n === 1;
-    $("lector-adelante").disabled = n === PAGINAS;
+    $("lector-estado").textContent = `Página ${numero(n)} de ${TOTAL}`;
+    $("lector-atras").disabled = !vecina(-1);
+    $("lector-adelante").disabled = !vecina(1);
   }
 
   /* Zoom: 100 % = la página ocupa todo el ancho de la pantalla */
@@ -584,15 +640,15 @@ const Libro = (() => {
   $("zoom-mas").addEventListener("click", () => ponerZoom(+zoom.value + 10));
   visor.addEventListener("wheel", e => { if (e.ctrlKey) { e.preventDefault(); ponerZoom(+zoom.value - Math.sign(e.deltaY) * 10); } }, { passive: false });
 
-  $("libro-documento").addEventListener("click", () => { terminar?.(); ampliar(apertura ? apertura * 2 : 1); lector.showModal(); ponerZoom(innerWidth < 600 ? 100 : ZOOM_INICIAL); visor.focus(); });
-  $("lector-atras").addEventListener("click", () => ampliar(ampliada - 1));
-  $("lector-adelante").addEventListener("click", () => ampliar(ampliada + 1));
+  $("libro-documento").addEventListener("click", () => { terminar?.(); ampliar(!apertura ? 1 : numero(apertura * 2) ? apertura * 2 : apertura * 2 + 1); lector.showModal(); ponerZoom(innerWidth < 600 ? 100 : ZOOM_INICIAL); visor.focus(); });
+  $("lector-atras").addEventListener("click", () => ampliar(vecina(-1)));
+  $("lector-adelante").addEventListener("click", () => ampliar(vecina(1)));
   $("lector-cerrar").addEventListener("click", () => lector.close());
   lector.addEventListener("keydown", e => {
     if (e.key === "+" || e.key === "-") { e.preventDefault(); return ponerZoom(+zoom.value + (e.key === "+" ? 10 : -10)); }
     if (e.target === zoom) return;                      // ahí las flechas mueven el zoom
-    if (e.key === "ArrowRight" && ampliada < PAGINAS) ampliar(ampliada + 1);
-    if (e.key === "ArrowLeft" && ampliada > 1) ampliar(ampliada - 1);
+    if (e.key === "ArrowRight") ampliar(vecina(1));
+    if (e.key === "ArrowLeft") ampliar(vecina(-1));
   });
   // Al cerrar, el libro queda abierto en la página que se estaba leyendo
   lector.addEventListener("close", () => { apertura = Math.floor(ampliada / 2); reposar(); Lupa.paginasNuevas(); });

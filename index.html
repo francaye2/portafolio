@@ -17,6 +17,9 @@
 <!-- ===== Degradados dorados e iconos compartidos ===== -->
 <svg class="recursos" width="0" height="0" aria-hidden="true">
   <defs>
+    <!-- Texturas del libro: grano del papel y poro del cuero. animacion-inicio.js las pega a cada pieza -->
+    <pattern id="t-papel" patternUnits="userSpaceOnUse" width="400" height="300"><image href="assets/images/textura-papel.webp" width="400" height="300"/></pattern>
+    <pattern id="t-cuero" patternUnits="userSpaceOnUse" width="400" height="300"><image href="assets/images/textura-cuero.webp" width="400" height="300"/></pattern>
     <linearGradient id="g-cinta" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1671" y2="0"><stop offset="0" stop-color="#955c00"/><stop offset="0.036" stop-color="#dda427"/><stop offset="0.07" stop-color="#fde177"/><stop offset="0.12" stop-color="#c58821"/><stop offset="0.24" stop-color="#8f5605"/><stop offset="0.34" stop-color="#c98c1c"/><stop offset="0.42" stop-color="#fbdf74"/><stop offset="0.48" stop-color="#ac700f"/><stop offset="0.6" stop-color="#f7d160"/><stop offset="0.72" stop-color="#c48a1f"/><stop offset="0.84" stop-color="#985e01"/><stop offset="0.9" stop-color="#dea221"/><stop offset="0.935" stop-color="#f0c95c"/><stop offset="0.98" stop-color="#b47915"/></linearGradient>
     <linearGradient id="g-cinta-sup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9b43e"/><stop offset="0.16" stop-color="#ffdf7c"/><stop offset="0.42" stop-color="#d39524"/><stop offset="0.75" stop-color="#b87812"/><stop offset="1" stop-color="#f6cf62"/></linearGradient>
     <linearGradient id="g-pliegue-oro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f9c746"/><stop offset="0.35" stop-color="#9b5f05"/><stop offset="0.7" stop-color="#6d3f02"/><stop offset="1" stop-color="#d99a22"/></linearGradient>
@@ -32,21 +35,26 @@
     <linearGradient id="g-pliegue" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4d8c" stop-opacity="0.75"/><stop offset="1" stop-color="#052244" stop-opacity="0.05"/></linearGradient>
     <linearGradient id="g-pliegue1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#04264a" stop-opacity="0.2"/><stop offset="0.6" stop-color="#0c4c86" stop-opacity="0.85"/><stop offset="1" stop-color="#0f5b9c" stop-opacity="0.5"/></linearGradient>
     <linearGradient id="g-suelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00060f" stop-opacity="0.65"/><stop offset="1" stop-color="#052038" stop-opacity="0.3"/></linearGradient>
-    <linearGradient id="g-canto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f7358"/><stop offset="0.5" stop-color="#c2a78a"/><stop offset="1" stop-color="#8a6d54"/></linearGradient>
+    <linearGradient id="g-canto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b79d78"/><stop offset="0.45" stop-color="#dcc8a4"/><stop offset="1" stop-color="#a3875f"/></linearGradient>
     <linearGradient id="g-hoja1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf1e4"/><stop offset="0.6" stop-color="#ffe9c4"/><stop offset="1" stop-color="#fffbe8"/></linearGradient>
-    <linearGradient id="g-hoja2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5e3cc"/><stop offset="0.45" stop-color="#b08b6a"/><stop offset="1" stop-color="#ffd996"/></linearGradient>
-    <linearGradient id="g-hoja3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eed8bd"/><stop offset="0.4" stop-color="#8f6e54"/><stop offset="1" stop-color="#d9a765"/></linearGradient>
+    <linearGradient id="g-hoja2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#efe0c4"/><stop offset="0.45" stop-color="#cdb48c"/><stop offset="1" stop-color="#e6c98f"/></linearGradient>
+    <linearGradient id="g-hoja3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6d3b1"/><stop offset="0.4" stop-color="#b99c74"/><stop offset="1" stop-color="#cda871"/></linearGradient>
     <radialGradient id="g-destello-ancho" ><stop offset="0" stop-color="#ffcf66" stop-opacity="0.9"/><stop offset="0.5" stop-color="#ffb02e" stop-opacity="0.5"/><stop offset="1" stop-color="#e08a10" stop-opacity="0"/></radialGradient>
     <radialGradient id="g-halo" ><stop offset="0" stop-color="#14507f" stop-opacity="0.34"/><stop offset="0.6" stop-color="#0b3866" stop-opacity="0.22"/><stop offset="1" stop-color="#0b3866" stop-opacity="0"/></radialGradient>
     <radialGradient id="g-aura" ><stop offset="0" stop-color="#ffc24a" stop-opacity="0.75"/><stop offset="0.4" stop-color="#e08a10" stop-opacity="0.32"/><stop offset="1" stop-color="#e08a10" stop-opacity="0"/></radialGradient>
     <radialGradient id="g-reflejo" ><stop offset="0" stop-color="#ffc566" stop-opacity="0.95"/><stop offset="0.35" stop-color="#d08a2a" stop-opacity="0.6"/><stop offset="1" stop-color="#c57f22" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g-surco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a0f08"/><stop offset="0.5" stop-color="#4a3220"/><stop offset="1" stop-color="#120a05"/></linearGradient>
+    <linearGradient id="g-estampado" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5c14"/><stop offset="0.22" stop-color="#f0cd72"/><stop offset="0.4" stop-color="#b17d22"/><stop offset="0.62" stop-color="#f7dd92"/><stop offset="0.8" stop-color="#9c6a1a"/><stop offset="1" stop-color="#e3b754"/></linearGradient>
+    <radialGradient id="g-tapa-luz" cx=".32" cy=".22" r=".95"><stop offset="0" stop-color="#6fa3dc" stop-opacity="0.34"/><stop offset="0.55" stop-color="#2d64a4" stop-opacity="0.1"/><stop offset="1" stop-color="#000814" stop-opacity="0.42"/></radialGradient>
+    <linearGradient id="g-pagina-izq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9d9bb"/><stop offset="0.1" stop-color="#f6ecd8"/><stop offset="0.5" stop-color="#f3e6cd"/><stop offset="0.84" stop-color="#dcc49b"/><stop offset="1" stop-color="#a8875a"/></linearGradient>
+    <linearGradient id="g-pagina-der" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8875a"/><stop offset="0.16" stop-color="#dcc49b"/><stop offset="0.5" stop-color="#f3e6cd"/><stop offset="0.9" stop-color="#f6ecd8"/><stop offset="1" stop-color="#e9d9bb"/></linearGradient>
     <radialGradient id="g-halo-luz" ><stop offset="0" stop-color="#ffe9a8" stop-opacity="0.55"/><stop offset="0.3" stop-color="#ffcf66" stop-opacity="0.26"/><stop offset="0.65" stop-color="#ffb52e" stop-opacity="0.08"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient>
     <radialGradient id="g-reflejo-oro" ><stop offset="0" stop-color="#fffbe0" stop-opacity="0.9"/><stop offset="0.35" stop-color="#fff0b0" stop-opacity="0.5"/><stop offset="1" stop-color="#ffe48c" stop-opacity="0"/></radialGradient>
-    <linearGradient id="g-tapa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14396f"/><stop offset="0.5" stop-color="#0c2954"/><stop offset="1" stop-color="#081d42"/></linearGradient>
+    <linearGradient id="g-tapa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173a68"/><stop offset="0.5" stop-color="#10294f"/><stop offset="1" stop-color="#0a1c3a"/></linearGradient>
     <linearGradient id="g-hoja-izq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf1e4"/><stop offset="0.6" stop-color="#ffe9c4"/><stop offset="1" stop-color="#fff4d6"/></linearGradient>
     <linearGradient id="g-hoja-der" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff4d6"/><stop offset="0.4" stop-color="#ffe9c4"/><stop offset="1" stop-color="#fbf1e4"/></linearGradient>
-    <linearGradient id="g-hoja2-der" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd996"/><stop offset="0.55" stop-color="#b08b6a"/><stop offset="1" stop-color="#f5e3cc"/></linearGradient>
-    <linearGradient id="g-hoja3-der" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9a765"/><stop offset="0.6" stop-color="#8f6e54"/><stop offset="1" stop-color="#eed8bd"/></linearGradient>
+    <linearGradient id="g-hoja2-der" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6c98f"/><stop offset="0.55" stop-color="#cdb48c"/><stop offset="1" stop-color="#efe0c4"/></linearGradient>
+    <linearGradient id="g-hoja3-der" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cda871"/><stop offset="0.6" stop-color="#b99c74"/><stop offset="1" stop-color="#e6d3b1"/></linearGradient>
     <radialGradient id="g-sombra" ><stop offset="0" stop-color="#000409" stop-opacity="0.95"/><stop offset="0.7" stop-color="#000409" stop-opacity="0.7"/><stop offset="1" stop-color="#000409" stop-opacity="0"/></radialGradient>
     <radialGradient id="g-luz" ><stop offset="0" stop-color="#fffce8" stop-opacity="1"/><stop offset="0.4" stop-color="#ffe7a8" stop-opacity="0.65"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient>
     <radialGradient id="g-nucleo" ><stop offset="0" stop-color="#fff"/><stop offset="0.4" stop-color="#fffbe6" stop-opacity="0.95"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
@@ -196,6 +204,7 @@
     <div class="lectura">
       <div class="zona-libro">
         <div class="atril" id="libro" tabindex="0" role="group" aria-label="Libro digital: Marco de referencia. Use las flechas izquierda y derecha para pasar las páginas.">
+        <img class="esfero" src="assets/images/esfero.webp" width="606" height="1238" alt="" draggable="false">
         <div class="tomo">
           <div class="proyeccion"></div>
           <div class="tablero tablero--izq"></div>
@@ -203,10 +212,16 @@
           <div class="lomo"></div>
           <div class="canto canto--izq"></div>
           <div class="canto canto--der"></div>
-          <div class="pagina pagina--izq" data-pagina="2"><img src="assets/ebook/paginas/pagina-2.svg" alt="Página 2 del marco de referencia" draggable="false"><a href="https://youtu.be/iYKB--m6EMo?si=7nK_yqzWLjwyAgyO" target="_blank" rel="noopener" title="Abrir Video (requiere internet)" aria-label="Abrir Video en otra pestaña" style="left:14.19%;top:36.97%;width:43.03%"></a></div>
-          <div class="pagina pagina--der" data-pagina="3"><img src="assets/ebook/paginas/pagina-3.svg" alt="Página 3 del marco de referencia" draggable="false"><a href="https://youtu.be/1UGrq6Hzjs4" target="_blank" rel="noopener" title="Abrir Video Pitch (requiere internet)" aria-label="Abrir Video Pitch en otra pestaña" style="left:19.25%;top:39.47%;width:23.24%"></a></div>
-          <div class="pagina pagina--izq" data-pagina="4"><img src="assets/ebook/paginas/pagina-4.svg" alt="Página 4 del marco de referencia" draggable="false"></div>
-          <div class="pagina pagina--der" data-pagina="5"><img src="assets/ebook/paginas/pagina-5.svg" alt="Página 5 del marco de referencia" draggable="false"><a href="https://francaye2.github.io/mas-alla-de-leer/" target="_blank" rel="noopener" title="Abrir Podcast (requiere internet)" aria-label="Abrir Podcast en otra pestaña" style="left:16.29%;top:66.04%;width:33.73%"></a></div>
+          <div class="pagina pagina--izq" data-pagina="2"><img src="assets/ebook/paginas/pagina-2.svg" alt="Frase escrita a mano: Leer es descubrir significados, construir ideas y comprender el mundo; la literatura despierta la imaginación y la tecnología amplía las posibilidades de aprender." draggable="false"></div>
+          <div class="pagina pagina--der" data-pagina="3" data-numero="2"><img src="assets/ebook/paginas/pagina-3.svg" alt="Página 2 del marco de referencia" draggable="false"><a href="https://youtu.be/iYKB--m6EMo?si=7nK_yqzWLjwyAgyO" target="_blank" rel="noopener" title="Abrir Video (requiere internet)" aria-label="Abrir Video en otra pestaña" style="left:18.33%;top:61.49%;width:63.16%"></a></div>
+          <div class="pagina pagina--izq" data-pagina="4" data-numero="3"><img src="assets/ebook/paginas/pagina-4.svg" alt="Página 3 del marco de referencia" draggable="false"></div>
+          <div class="pagina pagina--der" data-pagina="5" data-numero="4"><img src="assets/ebook/paginas/pagina-5.svg" alt="Página 4 del marco de referencia" draggable="false"><a href="https://youtu.be/1UGrq6Hzjs4" target="_blank" rel="noopener" title="Abrir Video Pitch (requiere internet)" aria-label="Abrir Video Pitch en otra pestaña" style="left:25.79%;top:37.11%;width:33.96%"></a></div>
+          <div class="pagina pagina--izq" data-pagina="6" data-numero="5"><img src="assets/ebook/paginas/pagina-6.svg" alt="Página 5 del marco de referencia" draggable="false"></div>
+          <div class="pagina pagina--der" data-pagina="7" data-numero="6"><img src="assets/ebook/paginas/pagina-7.svg" alt="Página 6 del marco de referencia" draggable="false"></div>
+          <div class="pagina pagina--izq" data-pagina="8" data-numero="7"><img src="assets/ebook/paginas/pagina-8.svg" alt="Página 7 del marco de referencia" draggable="false"></div>
+          <div class="pagina pagina--der" data-pagina="9" data-numero="8"><img src="assets/ebook/paginas/pagina-9.svg" alt="Página 8 del marco de referencia" draggable="false"><a href="https://francaye2.github.io/mas-alla-de-leer/" target="_blank" rel="noopener" title="Abrir Podcast (requiere internet)" aria-label="Abrir Podcast en otra pestaña" style="left:21.42%;top:67.51%;width:49.44%"></a></div>
+          <div class="pagina pagina--izq" data-pagina="10" data-numero="9"><img src="assets/ebook/paginas/pagina-10.svg" alt="Página 9 del marco de referencia" draggable="false"></div>
+          <div class="pagina pagina--der" data-pagina="11"><img src="assets/ebook/paginas/pagina-11.svg" alt="Hoja en blanco" draggable="false"></div>
           <div class="portada-libro"><img src="assets/ebook/paginas/pagina-1.webp" alt="Portada: Marco de referencia" draggable="false"></div>
         </div>
         <canvas class="hoja" aria-hidden="true"></canvas>
